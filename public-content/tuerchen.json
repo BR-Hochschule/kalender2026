@@ -22,10 +22,15 @@
     ]
   },
   "2": {
-    "titel": "Den Jahreswechsel gut planen",
-    "text": "Rund um den 24. und 31. Dezember lohnt sich ein Blick auf den eigenen Dienstplan. Tragt freie Tage und Übergaben frühzeitig ein und klärt als Team, welche Aufgaben bis nach den Feiertagen warten können. So lassen sich auch gemeinsame Pläne für die freie Zeit leichter abstimmen.",
+    "titel": "Der 24. und 31. Dezember sind frei",
+    "text": "Erstmalig kommt dieses Jahr die neue Regelung für den 24. und 31.12. zur Anwendung, welche ein Ergebnis der Valorisierungsverhandlungen 2026 ist. Die beiden Tage sind ab nun dauerhaft frei, ohne an sonstige Bedingungen geknüpft zu sein.",
     "bildbeschreibung": "Zwei Kalenderblätter mit den Zahlen 24 und 31 hängen an einer Tannengirlande.",
-    "nurDatumstest": true,
+    "links": [
+      {
+        "titel": "Neue Regelung öffnen",
+        "url": "https://portal.hcw.ac.at/webservices/portaltoenabler/enablergetdocument.aspx?id=2622"
+      }
+    ],
     "freigeben": true
   },
   "3": {
@@ -42,43 +47,51 @@
     ]
   },
   "4": {
-    "titel": "Klarer Blick am Bildschirm",
-    "text": "Ist dein Arbeitsplatz im Winter anders beleuchtet als im Sommer? Schau beim nächsten Einschalten des Bildschirms, ob sich eine Lampe oder das Fenster darin spiegelt. Oft reicht es, die Lichtquelle oder den Bildschirm ein wenig zu drehen. Vergrößere bei langen Texten die Schrift direkt im Browser.",
+    "titel": "Bildschirmbrille",
+    "text": "Für Arbeiten am Bildschirm steht dir eine Bildschirmbrille zu, sofern diese vom Augenarzt verschrieben wird. Bevor es zu unserem Vertragsoptiker Fielmann geht, unbedingt bei der Personalabteilung melden und den notwendigen Bestellschein abholen. Nur so können die Kosten für die Brille übernommen werden. Weitere Infos und Vorgehen in der zugehörigen Richtlinie.",
     "bildbeschreibung": "Weihnachtliche Illustration einer Person mit runder Brille am Bildschirm.",
-    "nurDatumstest": true,
+    "links": [
+      {
+        "titel": "Richtlinie zur Bildschirmbrille öffnen",
+        "url": "https://portal.hcw.ac.at/webservices/portaltoenabler/enablergetdocument.aspx?id=2361"
+      }
+    ],
     "freigeben": true
   },
   "5": {
-    "titel": "Einkaufen bei METRO",
-    "text": "Auf der Website von METRO Österreich findest du die Marktübersicht und Informationen zum Einkauf.",
+    "titel": "Mit der CampusCard bei Metro einkaufen",
+    "text": "Einkaufen bei Metro: Mit einer gültigen CampusCard kann bei Metro eingekauft werden. Zusätzlich gibt es -15% bis zum 31.12.2026",
     "bildbeschreibung": "Blau-gelbes Logo von METRO.",
-    "nurDatumstest": true,
-    "freigeben": true,
     "links": [
       {
-        "titel": "Website von METRO Österreich öffnen",
-        "url": "https://www.metro.at/"
+        "titel": "Metro-Rabattaktion im Intranet öffnen",
+        "url": "https://intranet.hcw.ac.at/2026/11/metro-neue-rabattaktion-15-im-dezember/"
       }
-    ]
+    ],
+    "freigeben": true
   },
   "6": {
-    "titel": "Edenred-Gutscheinkarten",
-    "text": "Edenred bietet digitale Karten für Gutscheine und Essenszuschüsse an. Auf der österreichischen Website findest du Informationen zu den Karten und Einlösestellen.",
+    "titel": "Edenred-Gutscheinkarte",
+    "text": "Alle angestellten Mitarbeiter*innen der HCW bekommen eine Edenred-Gutscheinkarte, auf der rückwirkend 2€ pro Arbeitstags aufgeladen werden. Dies erfolgt immer nach einem abgeschlossenen HCW-Quartal (vom Geschäftsjahr der HCW gerechnet). Zusätzlich gibt es 2x im Jahr zum Sommer un dzu Weihnachten eine extra Aufladung. Neue Mitarbeiter*innen bekommen ihre Gutscheinkarte per Hauspost zugesendet.",
     "bildbeschreibung": "Rotes Edenred-Logo.",
-    "nurDatumstest": true,
-    "freigeben": true,
     "links": [
       {
-        "titel": "Website von Edenred Österreich öffnen",
-        "url": "https://www.edenred.at/"
+        "titel": "FAQs zur Edenred-Gutscheinkarte öffnen",
+        "url": "https://intranet.hcw.ac.at/organisationseinheiten/betriebsrat/faqs-edenred-gutscheinkarte/"
       }
-    ]
+    ],
+    "freigeben": true
   },
   "7": {
-    "titel": "Mütze, Schal und ein warmer Tee",
-    "text": "Wenn es draußen ungemütlich ist, macht ein kleines Winterritual den Heimweg schöner. Nimm deinen Lieblingsschal mit und such dir für daheim einen Tee aus, den du lange nicht mehr getrunken hast. Beim Aufbrühen kannst du kurz abschalten, bevor der Abend beginnt.",
-    "bildbeschreibung": "Ein Fuchs sitzt eingekuschelt neben einer Tasse Tee und einem Tannenzweig.",
-    "nurDatumstest": true,
+    "titel": "Apothekenrabatt bei der Kaiserkrone",
+    "text": "Nicht nur in der Husten und Schnupfen Zeit ist man froh über Prozente auf Medikamente. Die Apotheke Kaiserkrone bietet 20% Rabatt auf alle Produkte (ausgenommen Rezeptgebühr) und liefert jeden Mittwoch zum Empfang der HCW im Stammhaus.",
+    "bildbeschreibung": "Ein Schnupfenspray steht neben einer Tasse, einem Strickschal und einem Tannenzweig.",
+    "links": [
+      {
+        "titel": "Apothekenangebot im Intranet öffnen",
+        "url": "https://intranet.hcw.ac.at/2025/12/neues-angebot-20-rabatt-auf-apothekenprodukte-und-lieferung-an-die-hcw/"
+      }
+    ],
     "freigeben": true
   },
   "8": {
@@ -95,16 +108,15 @@
   },
   "9": {
     "titel": "Hochschule und Familie",
-    "text": "Die Hochschule Campus Wien stellt ihre familienfreundlichen Maßnahmen auf der Seite für Gender und Diversity Management vor. Dort findest du auch Informationen zum Audit hochschuleundfamilie.",
+    "text": "Gut zu wissen: die Hochschule Campus Wien bietet verschiedene familienfreundliche Maßnahmen, zum Beispiel die Papa-Eltern-Baby-Zeit als Sonderurlaub für die ersten gemeinsamen Momente, Sonderurlaub am ersten Volksschultag eines Kindes oder kostenlose Kinderbetreuung an Fenstertagen, in manchen Ferien und während unserer Sommer- und Weihnachtsfeiern.",
     "bildbeschreibung": "Gütezeichen hochschuleundfamilie für eine zertifizierte familienfreundliche Hochschule.",
-    "nurDatumstest": true,
-    "freigeben": true,
     "links": [
       {
-        "titel": "Öffentliche Übersicht der Hochschule Campus Wien öffnen",
-        "url": "https://www.hcw.ac.at/ueber-uns/werte/gender-diversity-management"
+        "titel": "Hier gibt es weitere Infos",
+        "url": "https://intranet.hcw.ac.at/organisationseinheiten/gender-diversity/hochschule-und-familie/"
       }
-    ]
+    ],
+    "freigeben": true
   },
   "10": {
     "titel": "Kündigung durch die Arbeitgeberin oder den Arbeitgeber",
