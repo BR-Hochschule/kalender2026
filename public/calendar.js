@@ -12,7 +12,7 @@
   const formatDay = day => String(day).padStart(2, '0');
   const pages = document.body.dataset.calendarMode === 'pages';
   const requestedPreview = !pages && new URLSearchParams(location.search).get('preview') === '1';
-  const state = { calendar: null, opened: new Set(), snow: true, serverOffset: 0, opening: false, weather: null };
+  const state = { calendar: null, opened: new Set(), openedKey: null, snow: true, serverOffset: 0, opening: false, weather: null };
   let phaseTimer, activeDoor;
   function readLocal(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
   function writeLocal(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Der Kalender bleibt auch ohne Browserspeicher bedienbar. */ } }
@@ -37,28 +37,40 @@
     if (!response.ok) throw new Error(data.error || 'Das Türchen konnte gerade nicht geladen werden.');
     return data;
   }
-  function calendarDateParts() {
-    const now = pages ? new Date() : new Date(Date.now() + state.serverOffset);
+  function calendarDateParts(now = pages ? new Date() : Date.now() + state.serverOffset) {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: state.calendar?.timeZone || 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now);
     return Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
   }
   function doorMetadata(day) {
     return state.calendar?.doors.find(door => door.day === day);
   }
-  function canOpen(day, date = calendarDateParts()) {
+  function isBrowserDateTest(date) {
+    if (!pages || state.calendar?.preview) return false;
+    // Date extensions change the JavaScript date while the performance clock keeps running.
+    const actual = calendarDateParts(performance.timeOrigin + performance.now());
+    return date.year !== actual.year || date.month !== actual.month || date.day !== actual.day;
+  }
+  function canOpen(day, date = calendarDateParts(), dateTest = isBrowserDateTest(date)) {
     const door = doorMetadata(day);
     // A cached response from the November test must never unlock example doors.
     if (!door || state.calendar.novemberTest) return false;
     // Pages can include already-public content before the scheduled date.
-    if (!door.available && !(pages && door.content)) return false;
+    if (!door.available && !(pages && (door.content || dateTest))) return false;
     const { year, preview } = state.calendar;
     return preview || date.year > year || (date.year === year && date.month === 12 && date.day >= day);
   }
-  function openedStorageKey(calendar) {
-    if (!calendar) return null;
+  function openedStorageKey(dateTest = isBrowserDateTest(calendarDateParts())) {
+    const calendar = state.calendar;
     const key = `advent-${calendar.year}-opened`;
     if (calendar.novemberTest) return `${key}-november-test`;
-    return calendar.preview ? `${key}-preview` : key;
+    if (calendar.preview) return `${key}-preview`;
+    return dateTest ? `${key}-browser-date-test` : key;
+  }
+  function syncOpened(storageKey) {
+    if (state.openedKey === storageKey) return;
+    const stored = readLocal(storageKey, []);
+    state.opened = new Set(Array.isArray(stored) ? stored.filter(day => Number.isInteger(day) && day >= 1 && day <= 24) : []);
+    state.openedKey = storageKey;
   }
   function phaseForHour(hour) {
     if (hour >= 6 && hour < 11) return 'morning';
@@ -105,14 +117,16 @@
   }
   function syncDoors() {
     const date = calendarDateParts();
+    const dateTest = isBrowserDateTest(date);
+    syncOpened(openedStorageKey(dateTest));
     const year = state.calendar.year;
     const beforeAdvent = !state.calendar.preview && (date.year < year || (date.year === year && date.month < 12));
     const isAdventDay = date.year === year && date.month === 12 && date.day <= 24;
     const today = isAdventDay ? date.day : null;
-    const todayAvailable = today !== null && canOpen(today, date);
+    const todayAvailable = today !== null && canOpen(today, date, dateTest);
 
     for (const [day, button] of doorButtons) {
-      const available = canOpen(day, date);
+      const available = canOpen(day, date, dateTest);
       const opened = state.opened.has(day);
       const isToday = available && day === today;
       const label = `Türchen ${formatDay(day)}`;
@@ -200,18 +214,18 @@
       else if ($('error-message').hidden) toast('Die Türchen werden noch geladen.');
       return;
     }
-    const storageKey = openedStorageKey(state.calendar);
+    const storageKey = openedStorageKey();
     state.opening = true;
     trigger.setAttribute('aria-busy', 'true');
     try {
       const data = pages
-        ? doorMetadata(day).content
+        ? (doorMetadata(day).content ?? { day, title: 'Inhalt folgt', text: 'Hier erscheint der Beitrag am Veröffentlichungstag.' })
         : await api(`/api/doors/${day}${state.calendar.preview ? '?preview=1' : ''}`);
       const animate = !reducedMotion.matches;
       if (animate) tile.classList.add('is-opening');
       state.weather?.burst();
       if (animate) await new Promise(resolve => setTimeout(resolve, 420));
-      if (openedStorageKey(state.calendar) !== storageKey || !canOpen(day)) {
+      if (openedStorageKey() !== storageKey || !canOpen(day)) {
         toast(`Türchen ${formatDay(day)} ist derzeit nicht verfügbar.`);
         return;
       }
@@ -225,6 +239,7 @@
       }
       dialog.showModal();
       dialog.scrollTop = 0;
+      syncOpened(storageKey);
       const newlyOpened = !state.opened.has(day);
       state.opened.add(day);
       writeLocal(storageKey, [...state.opened]);
@@ -539,15 +554,9 @@
     state.weather?.setEnabled();
   }
   async function loadCalendar() {
-    const previousStorageKey = openedStorageKey(state.calendar);
     const data = await api(pages ? './calendar.json' : `/api/calendar${requestedPreview ? '?preview=1' : ''}`);
     state.calendar = data;
     state.serverOffset = pages ? 0 : new Date(data.serverNow).getTime() - Date.now();
-    const storageKey = openedStorageKey(data);
-    if (previousStorageKey !== storageKey) {
-      const storedOpened = readLocal(storageKey, []);
-      state.opened = new Set(Array.isArray(storedOpened) ? storedOpened.filter(day => Number.isInteger(day) && day >= 1 && day <= 24) : []);
-    }
     $('error-message').hidden = true;
     syncDoors();
     updateLighting();
