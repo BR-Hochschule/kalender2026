@@ -206,6 +206,28 @@ test('verhindert das Kopieren von Bildpfaden außerhalb des privaten Bilderordne
   await assert.rejects(build('2026-12-01T08:00:00Z'), /Türchen 01.*Bildformat/);
 });
 
+test('stellt Datumstest-Beiträge ausschließlich für den Browser-Datumstest bereit', async t => {
+  const { build, content } = await fixture(t);
+  const publicContentDir = join(content, 'public');
+  await mkdir(publicContentDir);
+  await writeFile(join(publicContentDir, 'tuerchen.json'), JSON.stringify({
+    2: { titel: 'Öffentliche Leseprobe', text: 'Ein Beispielbeitrag', nurDatumstest: true, freigeben: true },
+  }));
+  const timestamp = '2026-12-02T00:00:00+01:00';
+  const withExample = await build(timestamp, { publicContentDir });
+  assert.equal(withExample.doors[1].testContent.text, 'Ein Beispielbeitrag');
+  assert.equal(withExample.doors[1].available, false);
+  assert.equal(Object.hasOwn(withExample.doors[1], 'content'), false);
+
+  await writeFile(join(content, 'tuerchen.json'), JSON.stringify({
+    2: { titel: 'Fälliger Beitrag', text: 'Inhalt des Tages', freigeben: true },
+  }));
+  const withRelease = await build(timestamp, { publicContentDir });
+  assert.equal(withRelease.doors[1].content.text, 'Inhalt des Tages');
+  assert.equal(withRelease.doors[1].available, true);
+  assert.equal(Object.hasOwn(withRelease.doors[1], 'testContent'), false);
+});
+
 test('ordnet nummerierte Bilder automatisch zu und übernimmt sie erst am Veröffentlichungstag', async t => {
   const { content, out, door, build } = await fixture(t);
   const webp = await readFile(new URL('../public/assets/campus-advent-2026.webp', import.meta.url));

@@ -54,7 +54,7 @@
     // A cached response from the November test must never unlock example doors.
     if (!door || state.calendar.novemberTest) return false;
     // Pages can include already-public content before the scheduled date.
-    if (!door.available && !(pages && (door.content || dateTest))) return false;
+    if (!door.available && !(pages && (door.content || (dateTest && door.testContent)))) return false;
     const { year, preview } = state.calendar;
     return preview || date.year > year || (date.year === year && date.month === 12 && date.day >= day);
   }
@@ -163,9 +163,9 @@
 
     setText($('year-label'), String(year));
   }
-  function renderDoor(data) {
+  function renderDoor(data, testOnly) {
     $('dialog-day').textContent = formatDay(data.day);
-    $('dialog-eyebrow').textContent = `DEIN ${data.day}. TÜRCHEN`;
+    $('dialog-eyebrow').textContent = testOnly ? `DATUMSTEST · TÜRCHEN ${formatDay(data.day)}` : `DEIN ${data.day}. TÜRCHEN`;
     $('dialog-title').textContent = data.title || 'Ein kleiner Lichtblick';
     $('dialog-text').textContent = data.text || '';
     const contentImage = $('dialog-image');
@@ -205,8 +205,9 @@
     state.opening = true;
     trigger.setAttribute('aria-busy', 'true');
     try {
+      const door = doorMetadata(day);
       const data = pages
-        ? (doorMetadata(day).content ?? { day, title: 'Inhalt folgt', text: 'Hier erscheint der Beitrag am Veröffentlichungstag.' })
+        ? (door.content ?? door.testContent)
         : await api(`/api/doors/${day}${state.calendar.preview ? '?preview=1' : ''}`);
       const animate = !reducedMotion.matches;
       if (animate) tile.classList.add('is-opening');
@@ -216,7 +217,7 @@
         toast(`Türchen ${formatDay(day)} ist derzeit nicht verfügbar.`);
         return;
       }
-      renderDoor(data);
+      renderDoor(data, pages && !door.content && Boolean(door.testContent));
       toast('');
       if (animate) {
         const bounds = tile.getBoundingClientRect();

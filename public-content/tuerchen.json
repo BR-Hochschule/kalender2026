@@ -10,5 +10,164 @@
       }
     ],
     "freigeben": true
+  },
+  "2": {
+    "titel": "Den Jahreswechsel gut planen",
+    "text": "Rund um den 24. und 31. Dezember lohnt sich ein Blick auf den eigenen Dienstplan. Tragt freie Tage und Übergaben frühzeitig ein und klärt als Team, welche Aufgaben bis nach den Feiertagen warten können. So lassen sich auch gemeinsame Pläne für die freie Zeit leichter abstimmen.",
+    "bildbeschreibung": "Zwei Kalenderblätter mit den Zahlen 24 und 31 hängen an einer Tannengirlande.",
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "3": {
+    "titel": "Weihnachtsangebote im Blick",
+    "text": "Wenn du vor Weihnachten ein Angebot siehst, vergleiche den Endpreis samt Versand und prüfe die Bedingungen. Bei Gutscheinen hilft es, beim Kauf gleich das Ablaufdatum zu notieren. Ein Geschenk, das du schon ausgesucht hast, lässt sich so leichter zum passenden Preis finden.",
+    "bildbeschreibung": "Eine weihnachtliche Geschenkbox mit kleinen Paketen, einem Gutschein und einem Rabattanhänger.",
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "4": {
+    "titel": "Klarer Blick am Bildschirm",
+    "text": "Ist dein Arbeitsplatz im Winter anders beleuchtet als im Sommer? Schau beim nächsten Einschalten des Bildschirms, ob sich eine Lampe oder das Fenster darin spiegelt. Oft reicht es, die Lichtquelle oder den Bildschirm ein wenig zu drehen. Vergrößere bei langen Texten die Schrift direkt im Browser.",
+    "bildbeschreibung": "Ein Hase mit runder Brille sitzt an einem weihnachtlich geschmückten Bildschirmarbeitsplatz.",
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "5": {
+    "titel": "Ein entspannter Weihnachtseinkauf",
+    "text": "Schreib zuerst auf, was schon daheim ist. Dann genügt eine kurze Liste mit den Zutaten oder Dingen, die wirklich fehlen. Wenn mehrere Personen für ein Fest einkaufen, spart eine gemeinsame Liste doppelte Wege und sorgt dafür, dass niemand dreimal Mandarinen mitbringt.",
+    "bildbeschreibung": "Ein Einkaufswagen mit Mandarinen, Lebkuchen, Tannenzweigen und einer kleinen Einkaufskarte.",
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "6": {
+    "titel": "Mittagspause zum Teilen",
+    "text": "Plant diese Woche einmal eine gemeinsame Mittagspause. Wer mag, bringt etwas Kleines zum Teilen mit. Eine Mandarine, ein Stück Brot oder ein Häferl Tee reichen. Fragt bei selbst gemachten Speisen nach den Zutaten, damit alle selbst entscheiden können, was für sie passt.",
+    "bildbeschreibung": "Eine rote Karte mit Bestecksymbol steckt in einem weihnachtlichen Umschlag neben einer Jausenbox.",
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "7": {
+    "titel": "Mütze, Schal und ein warmer Tee",
+    "text": "Wenn es draußen ungemütlich ist, macht ein kleines Winterritual den Heimweg schöner. Nimm deinen Lieblingsschal mit und such dir für daheim einen Tee aus, den du lange nicht mehr getrunken hast. Beim Aufbrühen kannst du kurz abschalten, bevor der Abend beginnt.",
+    "bildbeschreibung": "Ein Fuchs sitzt eingekuschelt neben einer Tasse Tee und einem Tannenzweig.",
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "8": {
+    "titel": "Den nächsten Urlaub im Blick",
+    "text": "Vielleicht träumst du bei den ersten Schneeflocken schon vom Strand. Wenn du wissen möchtest, welche Zeiten für deinen Urlaubsanspruch zählen oder wie Urlaub vereinbart wird, findest du dazu bei der Arbeiterkammer eine Übersicht.",
+    "bildbeschreibung": "Ein sonniger Strand mit blauem Meer und gestreiftem Sonnenschirm, eingerahmt von winterlichen Tannenzweigen.",
+    "links": [{ "titel": "Informationen zum Urlaub bei der Arbeiterkammer", "url": "https://www.arbeiterkammer.at/beratung/arbeitundrecht/Urlaub/index.html" }],
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "9": {
+    "titel": "Beruf und Familie unter einen Hut bringen",
+    "text": "Schulstart, Ferien oder Betreuungstermine lassen sich oft leichter organisieren, wenn das Team wichtige Termine früh kennt. Sprecht zum Beispiel vor einer längeren Abwesenheit ab, welche Aufgaben übergeben werden und wie dringende Fragen geklärt werden können.",
+    "bildbeschreibung": "Große und kleine Waldtiere kommen mit Schlitten und Rucksäcken am verschneiten Campus an.",
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "10": {
+    "titel": "Kündigung durch die Arbeitgeberin oder den Arbeitgeber",
+    "text": "Eine Kündigungsfrist und ein Kündigungstermin sind zwei unterschiedliche Dinge. Die Frist betrifft die Zeit bis zum Ende des Arbeitsverhältnisses, der Termin das konkrete Enddatum. Die Gewerkschaft GPA erklärt beides und beantwortet häufige Fragen zur Arbeitgeberkündigung.",
+    "bildbeschreibung": "Ein Brief, ein Stift, ein Kalender und ein Paragraphenzeichen liegen neben Tannenzweigen.",
+    "links": [{ "titel": "Informationen der GPA zur Arbeitgeberkündigung", "url": "https://www.gpa.at/arbeitsrecht/kuendigung" }],
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "11": {
+    "titel": "Wenn du selbst kündigen möchtest",
+    "text": "Bevor du ein Enddatum planst, schau in deinen Dienstvertrag und den anwendbaren Kollektivvertrag. Relevant sind unter anderem Frist, Termin und Form der Kündigung. Die GPA hat häufige Fragen zur Kündigung durch Arbeitnehmer*innen zusammengestellt.",
+    "bildbeschreibung": "Eine kleine Waage mit zwei Briefen steht neben einem Blatt mit einem Paragraphenzeichen.",
+    "links": [{ "titel": "Informationen der GPA zur eigenen Kündigung", "url": "https://www.gpa.at/arbeitsrecht/kuendigung" }],
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "12": {
+    "titel": "Einvernehmliche Auflösung verstehen",
+    "text": "Wenn sich beide Seiten auf ein Ende des Arbeitsverhältnisses verständigen, lohnt sich ein genauer Blick auf die Vereinbarung. Kläre vor der Unterschrift, was etwa mit offenem Urlaub und anderen Ansprüchen passiert. Die GPA erklärt, worauf du beim Lesen achten kannst.",
+    "bildbeschreibung": "Zwei Waldtiere in Winterschals sprechen gemeinsam über ein Schriftstück mit einem Paragraphenzeichen.",
+    "links": [{ "titel": "Informationen der GPA zur einvernehmlichen Auflösung", "url": "https://www.gpa.at/arbeitsrecht/kuendigung" }],
+    "nurDatumstest": true,
+    "freigeben": true
+  },
+  "13": {
+    "titel": "Was möchtest du den Betriebsrat fragen?",
+    "text": "Gibt es eine Regelung, die du besser verstehen möchtest, oder eine Frage, die dir im Arbeitsalltag immer wieder begegnet? Schreib sie in einem Satz auf und bring ein konkretes Beispiel mit. Wenn du vorab nachlesen möchtest, findest du aktuelle Informationen und Aktionen auf unserer Sway-Seite.",
+    "bildbeschreibung": "Zwei Waldtiere hängen eine Karte mit einem Fragezeichen an ein weihnachtlich geschmücktes Schwarzes Brett.",
+    "links": [{ "titel": "Sway-Seite des Betriebsrats öffnen", "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play" }],
+    "freigeben": true
+  },
+  "14": {
+    "titel": "Eine kleine Winterpause",
+    "text": "Wenn es sich heute ausgeht, geh in deiner Pause einmal kurz vor die Tür. Vielleicht fällt dir unterwegs Eis an einem Geländer, ein geschmückter Eingang oder das Licht in einem Fenster auf. Zu zweit lässt sich daraus ein kleiner Spaziergang machen, auch wenn nur Zeit für eine Runde ums Haus ist.",
+    "bildbeschreibung": "Ein Eichhörnchen und ein Hase machen bei einer verschneiten Parkbank eine Pause.",
+    "freigeben": true
+  },
+  "15": {
+    "titel": "Ein Danke, das ankommt",
+    "text": "Denk an jemanden, der dir dieses Jahr etwas leichter gemacht hat. Ein konkretes Danke bleibt oft länger hängen als allgemeines Lob. „Danke, dass du mir beim ersten Dienst die Abläufe gezeigt hast. Dadurch habe ich mich gleich sicherer gefühlt.“ Ein solcher Satz passt auf eine Karte, in eine Nachricht oder zu einem kurzen Gespräch am Gang.",
+    "bildbeschreibung": "Zwei Pfoten in Fäustlingen reichen einander eine Karte mit einem roten Stern.",
+    "freigeben": true
+  },
+  "16": {
+    "titel": "Gut ins Gespräch kommen",
+    "text": "Für ein schwieriges Gespräch kannst du dir drei Sätze vorbereiten. Notier dir, was passiert ist, wie es sich auf deinen Arbeitsalltag auswirkt und was ein hilfreicher nächster Schritt wäre. Wenn du dir Zeit zum Zuhören lässt und das Ergebnis am Ende kurz zusammenfasst, wissen beide Seiten, wie es weitergeht.",
+    "bildbeschreibung": "Ein Fuchs und eine Eule sprechen auf Augenhöhe bei einer Tasse Tee miteinander.",
+    "freigeben": true
+  },
+  "17": {
+    "titel": "Ein guter erster Tag",
+    "text": "Wer neu am Campus ist, muss viele Namen, Wege und Abläufe auf einmal kennenlernen. Zeig einer neuen Person, wo das Team Pause macht, wen man bei einer ersten Frage ansprechen kann oder wie man zum nächsten Besprechungsraum kommt. Eine Einladung zum gemeinsamen Mittagessen kann den Einstieg leichter machen.",
+    "bildbeschreibung": "Ein Fuchs begrüßt einen Igel am geschmückten Campuseingang.",
+    "freigeben": true
+  },
+  "18": {
+    "titel": "Warmer Apfelpunsch für zwei",
+    "text": "Du brauchst 500 ml Apfelsaft, eine Zimtstange, zwei Gewürznelken und ein Stück Schale einer gut gewaschenen Bio-Orange. Erwärme alles in einem kleinen Topf. Lass den Punsch bei niedriger Hitze etwa zehn Minuten ziehen und nimm die Gewürze und die Orangenschale heraus. Auf zwei Häferl verteilen und warm genießen.",
+    "bildbeschreibung": "Zwei dampfende Häferl Apfelpunsch stehen neben Apfelscheiben, Orange und Zimtstangen.",
+    "freigeben": true
+  },
+  "19": {
+    "titel": "Eine kleine Idee fürs Team",
+    "text": "Was könnte euch im nächsten Jahr gemeinsam Arbeit ersparen? Vielleicht ein klarer Ablageort für häufig gebrauchte Vorlagen, eine kurze Checkliste für wiederkehrende Aufgaben oder eine bessere Übergabe zwischen zwei Teams. Sucht euch eine Änderung aus, die ihr im Jänner für zwei Wochen ausprobieren könnt. Danach entscheidet ihr gemeinsam, ob sie euch hilft.",
+    "bildbeschreibung": "Drei Waldtiere sammeln Ideen auf bunten Karten an einem weihnachtlich geschmückten Tisch.",
+    "freigeben": true
+  },
+  "20": {
+    "titel": "Zu Fuß durch Wien",
+    "text": "Such dir für einen freien Nachmittag in der Wiener Fußwegekarte einen Park oder eine Gasse aus, an der du bisher nur vorbeigefahren bist. Eine kurze Runde reicht. Wenn du bei Schnee oder Eis unterwegs bist, wähle einen gut begehbaren Weg.",
+    "bildbeschreibung": "Ein verschneiter Weg mit Fußspuren führt zwischen Laternen durch einen Wiener Park.",
+    "links": [{ "titel": "Wiener Fußwegekarte ansehen", "url": "https://www.wien.gv.at/verkehr/fusswegekarte" }],
+    "freigeben": true
+  },
+  "21": {
+    "titel": "Drei Momente aus diesem Jahr",
+    "text": "Nimm dir kurz Zeit und schreib drei Dinge auf. Etwas, das du gelernt hast. Etwas, das ihr gemeinsam geschafft habt. Und etwas, für das du dir im nächsten Jahr mehr Zeit wünschst. Wenn du einen dieser Momente mit jemandem teilst, der dabei war, könnt ihr gemeinsam zurückblicken.",
+    "bildbeschreibung": "Zwei Pfoten blättern in einem Erinnerungsalbum mit kleinen Winterszenen.",
+    "freigeben": true
+  },
+  "22": {
+    "titel": "Eine klare Übergabe vor den Feiertagen",
+    "text": "Eine kurze Übergabe kann Rückfragen in der freien Zeit ersparen. Halte fest, was erledigt ist, welche Termine anstehen und wo die nötigen Unterlagen liegen. Klärt gemeinsam, wer dringende Dinge übernimmt und was bis zur Rückkehr warten kann. Drei verständliche Stichpunkte sind oft hilfreicher als eine lange Liste.",
+    "bildbeschreibung": "Zwei Waldtiere übergeben ein Klemmbrett mit drei Häkchen.",
+    "freigeben": true
+  },
+  "23": {
+    "titel": "Wichtige Anlaufstellen griffbereit",
+    "text": "Speichere dir diese zwei Links für nach den Feiertagen. Auf der Sway-Seite findest du aktuelle Informationen und Aktionen des Betriebsrats. Bei der Arbeiterkammer kannst du Themen wie Arbeitszeit, Urlaub und Arbeitsvertrag nachlesen.",
+    "bildbeschreibung": "Eine Eule liest neben einem frostigen Fenster, an dem ein beleuchteter Papierstern hängt.",
+    "links": [
+      { "titel": "Sway-Seite des Betriebsrats öffnen", "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play" },
+      { "titel": "Arbeit und Recht bei der Arbeiterkammer", "url": "https://arbeiterkammer.at/beratung/arbeitundrecht/index.html" }
+    ],
+    "freigeben": true
+  },
+  "24": {
+    "titel": "Frohe Feiertage vom Betriebsrat",
+    "text": "Danke, dass du uns durch den Advent begleitet hast. Wir wünschen dir frohe Feiertage und Zeit für die Menschen und Dinge, die dir guttun. Ein herzliches Danke an alle, die auch an den Feiertagen für andere da sind. Komm gut ins neue Jahr!\n\nDein Betriebsrat der Hochschule Campus Wien",
+    "bildbeschreibung": "Viele Waldtiere kommen auf einem verschneiten Campusplatz mit einem leuchtenden Weihnachtsbaum zusammen.",
+    "freigeben": true
   }
 }

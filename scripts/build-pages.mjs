@@ -162,13 +162,17 @@ export async function buildPages({
     const number = String(day).padStart(2, '0');
     const due = previewContent || today >= `${year}-12-${number}`;
     let released = contentDir && due ? await readDoor(contentDir, day, number, entries) : undefined;
+    let testOnly = false;
     if (released === undefined && publicEntries) {
       released = await readDoor(publicContentDir, day, number, publicEntries);
+      testOnly = publicEntries[day]?.nurDatumstest === true;
     }
     if (released) {
       if (released.image) images.push(released.image);
       // Only content from the public repository can reach this branch before its release date.
-      doors.push({ day, available: due, content: released.content });
+      doors.push(testOnly
+        ? { day, available: false, testContent: released.content }
+        : { day, available: due, content: released.content });
     } else {
       doors.push({ day, available: false });
     }
