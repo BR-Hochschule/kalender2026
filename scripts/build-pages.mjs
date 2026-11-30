@@ -3,11 +3,10 @@ import { copyFile, lstat, mkdir, readFile, readdir, rm, writeFile } from 'node:f
 import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imageMime } from '../image-type.mjs';
-import { calendarExamples } from '../calendar-examples.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const year = 2026;
-const timeZone = 'Europe/Berlin';
+const timeZone = 'Europe/Vienna';
 const dateFormat = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
 const publicFiles = [
   'calendar.css',
@@ -27,24 +26,8 @@ function dateKey(date) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-export function pagesMode(now = new Date()) {
-  const today = dateKey(now);
-  if (today >= `${year}-12-01`) return 'advent';
-  return today.startsWith(`${year}-11-`) ? 'november' : 'waiting';
-}
-
-function exampleDoor(day) {
-  const [title, text] = calendarExamples[day - 1];
-  return {
-    day,
-    title,
-    text,
-    imageUrl: day === 11 ? './assets/campus-advent-2026.webp' : '',
-    imageAlt: day === 11 ? 'Die verschneite Hochschule Campus Wien' : '',
-    links: day === 10 ? [
-      { label: 'Beispiellink öffnen', url: 'https://github.com/BR-Hochschule/kalender2026' },
-    ] : [],
-  };
+export function hasAdventStarted(now = new Date()) {
+  return dateKey(now) >= `${year}-12-01`;
 }
 
 async function regularFile(directory, name) {
@@ -169,10 +152,9 @@ export async function buildPages({
   out = join(root, previewContent ? 'private-content/vorschau' : 'dist'),
 } = {}) {
   const today = dateKey(now);
-  const mode = pagesMode(now);
-  const novemberTest = mode === 'november' && !previewContent;
-  const entries = contentDir && (previewContent || mode === 'advent') ? await readCalendarContent(contentDir) : undefined;
-  const publicEntries = publicContentDir && !previewContent && mode !== 'waiting'
+  const adventStarted = today >= `${year}-12-01`;
+  const entries = contentDir && (previewContent || adventStarted) ? await readCalendarContent(contentDir) : undefined;
+  const publicEntries = publicContentDir && !previewContent && adventStarted
     ? await readCalendarContent(publicContentDir) : undefined;
   const doors = [];
   const images = [];
@@ -180,14 +162,12 @@ export async function buildPages({
     const number = String(day).padStart(2, '0');
     const due = previewContent || today >= `${year}-12-${number}`;
     let released = contentDir && due ? await readDoor(contentDir, day, number, entries) : undefined;
-    if (released === undefined && publicEntries && (due || (novemberTest && day === 1))) {
+    if (released === undefined && publicEntries && due) {
       released = await readDoor(publicContentDir, day, number, publicEntries);
     }
     if (released) {
       if (released.image) images.push(released.image);
       doors.push({ day, available: true, content: released.content });
-    } else if (novemberTest) {
-      doors.push({ day, available: true, content: exampleDoor(day) });
     } else {
       doors.push({ day, available: false });
     }
@@ -201,7 +181,7 @@ export async function buildPages({
   await mkdir(join(out, 'assets'), { recursive: true });
   await Promise.all(publicFiles.map(name => copyFile(join(source, name), join(out, name))));
   await writeFile(join(out, 'index.html'), html);
-  await writeFile(join(out, 'calendar.json'), JSON.stringify({ year, timeZone, preview: previewContent, novemberTest, doors }));
+  await writeFile(join(out, 'calendar.json'), JSON.stringify({ year, timeZone, preview: previewContent, doors }));
   if (images.length) await mkdir(join(out, 'media'));
   await Promise.all(images.map(image => writeFile(join(out, image.path), image.bytes)));
   return doors.filter(door => door.available).length;

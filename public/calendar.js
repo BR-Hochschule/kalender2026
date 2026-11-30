@@ -39,19 +39,17 @@
   }
   function serverDateParts() {
     const now = new Date(Date.now() + state.serverOffset);
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: state.calendar?.timeZone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: state.calendar?.timeZone || 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now);
     return Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
   }
   function doorMetadata(day) {
     return state.calendar?.doors.find(door => door.day === day);
   }
-  function isNovemberTest(date) {
-    if (!state.calendar?.novemberTest) return false;
-    const { year, month } = date ?? serverDateParts();
-    return year === state.calendar.year && month === 11;
-  }
-  function canOpen(day, novemberTest = isNovemberTest()) {
-    return Boolean(doorMetadata(day)?.available) && (!state.calendar.novemberTest || novemberTest);
+  function canOpen(day, date = serverDateParts()) {
+    // A cached response from the November test must never unlock example doors.
+    if (!doorMetadata(day)?.available || state.calendar.novemberTest) return false;
+    const { year, preview } = state.calendar;
+    return preview || date.year > year || (date.year === year && date.month === 12 && date.day >= day);
   }
   function openedStorageKey(calendar) {
     if (!calendar) return null;
@@ -105,14 +103,13 @@
   function syncDoors() {
     const date = serverDateParts();
     const year = state.calendar.year;
-    const novemberTest = isNovemberTest(date);
     const beforeAdvent = !state.calendar.preview && (date.year < year || (date.year === year && date.month < 12));
     const isAdventDay = date.year === year && date.month === 12 && date.day <= 24;
     const today = isAdventDay ? date.day : null;
-    const todayAvailable = today !== null && canOpen(today, novemberTest);
+    const todayAvailable = today !== null && canOpen(today, date);
 
     for (const [day, button] of doorButtons) {
-      const available = canOpen(day, novemberTest);
+      const available = canOpen(day, date);
       const opened = state.opened.has(day);
       const isToday = available && day === today;
       const label = `Türchen ${formatDay(day)}`;
@@ -140,15 +137,14 @@
     }
 
     let message = 'Alle verfügbaren Türchen bleiben zugänglich.';
-    if (novemberTest) message = 'Alle 24 Türchen sind verfügbar.';
-    else if (beforeAdvent) message = 'Advent startet am 1. Dezember.';
+    if (beforeAdvent) message = 'Advent startet am 1. Dezember.';
     else if (state.calendar.novemberTest) message = 'Die Advent-Türchen werden gerade bereitgestellt.';
     else if (today !== null) {
       if (!todayAvailable) message = `Türchen ${formatDay(today)} ist derzeit nicht verfügbar.`;
       else message = `Heute öffnet Türchen ${formatDay(today)}.`;
     }
     setText(calendarMessage, message);
-    $('door-legend').hidden = novemberTest || state.calendar.preview;
+    $('door-legend').hidden = state.calendar.preview;
     if (todayAvailable) {
       todayDoor.dataset.day = String(today);
       setText(todayDoor, `Türchen ${formatDay(today)} öffnen`);
@@ -158,7 +154,7 @@
     }
     todayDoor.hidden = !todayAvailable;
 
-    const count = state.calendar.novemberTest && !novemberTest ? 0 : state.opened.size;
+    const count = state.calendar.novemberTest ? 0 : state.opened.size;
     setText($('opened-count'), String(count));
     $('progress-fill').style.width = `${count / 24 * 100}%`;
     setText($('year-label'), String(year));
@@ -563,7 +559,7 @@
         setText(error, 'Die Türchen konnten gerade nicht geladen werden.');
         error.hidden = false;
       }
-      if (state.calendar?.novemberTest) syncDoors();
+      if (state.calendar) syncDoors();
     } finally {
       setTimeout(refreshCalendar, 60_000);
     }

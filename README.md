@@ -2,15 +2,13 @@
 
 Der öffentliche Adventkalender läuft auf GitHub Pages. Besucherinnen und Besucher brauchen kein Konto. Geöffnete Türchen bleiben im jeweiligen Browser gespeichert. Das Winterfoto, die Beleuchtung nach Tageszeit und der Schneefall funktionieren direkt im Browser.
 
-Die Redaktion arbeitet im privaten GitHub-Repository. GitHub Actions stellt den Kalender mit den inzwischen fälligen Türchen und ihren Bildern bereit. Geplante Läufe sind am 1. bis 24. Dezember um 00:07 und 00:37 Uhr in der Zeitzone Europe/Berlin. Ein Lauf kann sich bei GitHub verzögern. Geschlossene Türchen enthalten in der öffentlichen Ausgabe keine Texte, Links oder Bilder.
+Die Redaktion arbeitet im privaten GitHub-Repository. GitHub Actions stellt den Kalender mit den inzwischen fälligen Türchen und ihren Bildern bereit. Geplante Läufe sind am 1. bis 24. Dezember um 00:07 und 00:37 Uhr Wiener Ortszeit (`Europe/Vienna`). Ein Lauf kann sich bei GitHub verzögern. Geschlossene Türchen enthalten in der öffentlichen Ausgabe keine Texte, Links oder Bilder.
 
-## Im November testen
+## Freigabe im Dezember
 
-Im November 2026 öffnet der Kalender alle 24 Türchen. Türchen 1 zeigt den Begrüßungstext und den Sway-Link aus `public-content/tuerchen.json`. Die übrigen Türchen zeigen Beispiele. Der Fortschritt im November wird getrennt vom Dezember gespeichert.
+Der öffentliche Kalender startet am 1. Dezember 2026. Er markiert das verfügbare Türchen des jeweiligen Tages. Freigegebene Türchen aus den Vortagen bleiben zugänglich. Unbefüllte Türchen und Entwürfe bleiben geschlossen.
 
-Für die November-Version auf GitHub reicht es, den Code zu übertragen, unter **Settings → Pages** die Quelle **GitHub Actions** zu wählen und unter **Actions → Adventkalender veröffentlichen → Run workflow** zu starten. Ab Dezember haben Einträge aus dem privaten Inhaltsrepository Vorrang. Falls es noch nicht eingerichtet ist, bleibt Türchen 1 aus dem öffentlichen Ordner verfügbar. Inhalte, die erst am jeweiligen Dezembertag sichtbar sein sollen, gehören in das private Inhaltsrepository.
-
-Am 1. Dezember um Mitternacht endet die Vorschau in der Zeitzone Europe/Berlin. Auch eine noch zwischengespeicherte November-Seite sperrt dann die Beispieltürchen. Sobald GitHub die Advent-Version bereitstellt, öffnen sich die veröffentlichten Türchen nach Datum.
+Einträge aus dem privaten Inhaltsrepository haben Vorrang. Für Türchen 1 liegt der bereits veröffentlichte Begrüßungstext mit Sway-Link auch in `public-content/tuerchen.json` vor. Inhalte, die erst am jeweiligen Dezembertag sichtbar sein sollen, gehören in das private Inhaltsrepository.
 
 Schneefall und Tagesbeleuchtung starten beim Laden. Die Beleuchtung wechselt auch bei offenem Kalender automatisch. Mit dem Schneeflocken-Symbol im Kalender lässt sich der Schneefall anhalten und wieder einschalten. Bei reduzierter Bewegung fallen weniger Flocken und sie bewegen sich langsamer.
 
@@ -67,7 +65,7 @@ npm run build:pages
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Anschließend [lokalen Pages-Build ansehen](http://127.0.0.1:4173/). Im November sind Türchen 1 und die Beispieltürchen sofort verfügbar. Für einen lokalen Advent-Build verwendet `ADVENT_CONTENT_DIR=private-content npm run build:pages` den entpackten privaten Inhaltsordner und prüft das aktuelle Datum. `dist/` wird bei jedem Build neu erstellt.
+Anschließend [lokalen Pages-Build ansehen](http://127.0.0.1:4173/). Für einen lokalen Advent-Build verwendet `ADVENT_CONTENT_DIR=private-content npm run build:pages` den entpackten privaten Inhaltsordner und prüft das aktuelle Datum. `dist/` wird bei jedem Build neu erstellt.
 
 ### Echte Inhalte vor Dezember testen
 

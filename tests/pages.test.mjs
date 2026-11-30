@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { buildPages, pagesMode } from '../scripts/build-pages.mjs';
+import { buildPages, hasAdventStarted } from '../scripts/build-pages.mjs';
 
 async function fixture(t) {
   const folder = await mkdtemp(join(tmpdir(), 'advent-pages-'));
@@ -24,7 +24,7 @@ async function fixture(t) {
   return { content, out, door, build };
 }
 
-test('veröffentlicht Text, Links und Bilder erst ab Mitternacht in Europe/Berlin', async t => {
+test('veröffentlicht Text, Links und Bilder erst ab Mitternacht in Wien', async t => {
   const { content, out, door, build } = await fixture(t);
   const firstImage = await readFile(new URL('../public/assets/campus-advent-2026.webp', import.meta.url));
   await writeFile(join(content, 'bilder', '1.webp'), firstImage);
@@ -34,7 +34,8 @@ test('veröffentlicht Text, Links und Bilder erst ab Mitternacht in Europe/Berli
   await door('03', { freigeben: false, text: 'Ein Entwurf' });
   await door('24', {});
 
-  const before = await build('2026-10-31T22:59:59Z');
+  const before = await build('2026-11-30T22:59:59Z');
+  assert.equal(before.timeZone, 'Europe/Vienna');
   assert.equal(before.doors.length, 24);
   assert.equal(before.doors.filter(door => door.available).length, 0);
   assert.deepEqual((await readdir(out)).sort(), ['assets', 'calendar.css', 'calendar.js', 'calendar.json', 'index.html']);
@@ -54,6 +55,16 @@ test('veröffentlicht Text, Links und Bilder erst ab Mitternacht in Europe/Berli
   assert.match(html, /data-calendar-mode="pages"/);
   assert.match(html, /src="\.\/assets\/campus-advent-2026.webp"/);
 
+  const secondBeforeMidnight = await build('2026-12-01T22:59:59Z');
+  assert.deepEqual(secondBeforeMidnight.doors.filter(door => door.available).map(door => door.day), [1]);
+  const secondAtMidnight = await build('2026-12-01T23:00:00Z');
+  assert.deepEqual(secondAtMidnight.doors.filter(door => door.available).map(door => door.day), [1, 2]);
+
+  const christmasBeforeMidnight = await build('2026-12-23T22:59:59Z');
+  assert.deepEqual(christmasBeforeMidnight.doors[23], { day: 24, available: false });
+  const christmas = await build('2026-12-23T23:00:00Z');
+  assert.equal(christmas.doors[23].available, true);
+
   const after = await build('2027-01-01T00:00:00Z');
   assert.deepEqual(after.doors.filter(door => door.available).map(door => door.day), [1, 2, 24]);
   assert.equal(after.doors[1].content.text, 'Ein späteres Geheimnis');
@@ -62,25 +73,19 @@ test('veröffentlicht Text, Links und Bilder erst ab Mitternacht in Europe/Berli
   assert.ok(!(await readdir(out)).includes('media'));
 });
 
-test('schaltet im November alle Beispiele frei und wechselt am 1. Dezember zurück', async t => {
+test('hält den öffentlichen Kalender bis zum 1. Dezember geschlossen', async t => {
   const { build, content, door, out } = await fixture(t);
   await door('01', { text: 'Privater Dezembergruß' });
   await writeFile(join(content, 'tueren', '24.json'), 'noch in Arbeit');
 
-  assert.equal(pagesMode(new Date('2026-10-31T22:59:59Z')), 'waiting');
-  assert.equal(pagesMode(new Date('2026-10-31T23:00:00Z')), 'november');
-  assert.equal(pagesMode(new Date('2026-11-30T23:00:00Z')), 'advent');
+  assert.equal(hasAdventStarted(new Date('2026-11-30T22:59:59Z')), false);
+  assert.equal(hasAdventStarted(new Date('2026-11-30T23:00:00Z')), true);
 
   const november = await build('2026-11-30T22:59:59Z');
-  assert.equal(november.novemberTest, true);
-  assert.equal(november.doors.filter(door => door.available && door.content.title).length, 24);
-  assert.ok(november.doors[9].content.links.length);
-  assert.equal(november.doors[10].content.imageUrl, './assets/campus-advent-2026.webp');
-  assert.doesNotMatch(JSON.stringify(november), /Privater Dezembergruß|noch in Arbeit/);
+  assert.deepEqual(november.doors, Array.from({ length: 24 }, (_, i) => ({ day: i + 1, available: false })));
   assert.ok(!(await readdir(out)).includes('media'));
 
   const december = await build('2026-11-30T23:00:00Z');
-  assert.equal(december.novemberTest, false);
   assert.equal(december.doors.filter(door => door.available).length, 1);
   assert.equal(december.doors[0].content.text, 'Privater Dezembergruß');
   assert.deepEqual(december.doors[23], { day: 24, available: false });
@@ -121,8 +126,8 @@ test('veröffentlicht Texte, Links und nummerierte Bilder aus der gemeinsamen JS
 test('meldet ungültige gemeinsame JSON-Dateien ohne private Inhalte auszugeben', async t => {
   const { build, content } = await fixture(t);
   await writeFile(join(content, 'tuerchen.json'), 'ungültig mit privaten Angaben');
-  const preview = await build('2026-11-30T22:59:59Z');
-  assert.equal(preview.novemberTest, true);
+  const beforeAdvent = await build('2026-11-30T22:59:59Z');
+  assert.equal(beforeAdvent.doors.some(door => door.available), false);
   await assert.rejects(build('2026-12-01T08:00:00Z'), /tuerchen\.json\. Die JSON-Datei konnte nicht gelesen werden/);
   await writeFile(join(content, 'tuerchen.json'), '{"25":{}}');
   await assert.rejects(build('2026-12-01T08:00:00Z'), /tuerchen\.json.*Türchennummern von 1 bis 24/);
@@ -142,7 +147,6 @@ test('zeigt private Türchen vor ihrem Datum in der lokalen Inhaltsvorschau', as
   await buildPages({ contentDir: content, out, now: new Date(date), previewContent: true });
   const privatePreview = JSON.parse(await readFile(join(out, 'calendar.json'), 'utf8'));
   assert.equal(privatePreview.preview, true);
-  assert.equal(privatePreview.novemberTest, false);
   assert.deepEqual(privatePreview.doors.filter(item => item.available).map(item => item.day), [1]);
   assert.equal(privatePreview.doors[0].content.text, 'Echter Adventsgruß');
   assert.equal(privatePreview.doors[0].content.links[0].url, url);
@@ -151,12 +155,12 @@ test('zeigt private Türchen vor ihrem Datum in der lokalen Inhaltsvorschau', as
 
   const publicPreview = await build(date);
   assert.equal(publicPreview.preview, false);
-  assert.equal(publicPreview.novemberTest, true);
+  assert.equal(publicPreview.doors.some(door => door.available), false);
   assert.doesNotMatch(JSON.stringify(publicPreview), /Echter Adventsgruß|echter-advent/);
   assert.ok(!(await readdir(out)).includes('media'));
 });
 
-test('zeigt im November den öffentlichen Gruß aus Türchen 1 neben den Beispielen', async t => {
+test('verwendet ab dem Dezembertag den öffentlichen Eintrag, wenn kein privater vorliegt', async t => {
   const { build, content } = await fixture(t);
   const publicContentDir = join(content, 'public');
   await mkdir(publicContentDir);
@@ -170,23 +174,17 @@ test('zeigt im November den öffentlichen Gruß aus Türchen 1 neben den Beispie
     2: { titel: 'Späterer privater Gruß', freigeben: true },
   }));
 
-  const october = await build('2026-10-31T22:59:59Z', { publicContentDir });
-  assert.equal(october.doors.some(item => item.available), false);
-
   const november = await build('2026-11-30T22:59:59Z', { publicContentDir });
-  assert.equal(november.novemberTest, true);
-  assert.equal(november.doors.filter(item => item.available).length, 24);
-  assert.equal(november.doors[0].content.text, 'Öffentlicher Adventsgruß');
-  assert.deepEqual(november.doors[0].content.links, [{ label: 'Weitere Infos', url }]);
-  assert.doesNotMatch(JSON.stringify(november), /Zweiter Adventsgruß|Privater Dezembergruß|Späterer privater Gruß/);
+  assert.equal(november.doors.some(door => door.available), false);
+  assert.doesNotMatch(JSON.stringify(november), /Öffentlicher Adventsgruß|Zweiter Adventsgruß|Privater Dezembergruß|Späterer privater Gruß/);
 
   const december = await build('2026-11-30T23:00:00Z', { publicContentDir });
-  assert.equal(december.novemberTest, false);
   assert.equal(december.doors[0].content.title, 'Privater Dezembergruß');
   assert.deepEqual(december.doors[1], { day: 2, available: false });
 
   const withoutPrivateContent = await build('2026-11-30T23:00:00Z', { publicContentDir, contentDir: undefined });
   assert.equal(withoutPrivateContent.doors[0].content.text, 'Öffentlicher Adventsgruß');
+  assert.deepEqual(withoutPrivateContent.doors[0].content.links, [{ label: 'Weitere Infos', url }]);
   assert.deepEqual(withoutPrivateContent.doors[1], { day: 2, available: false });
 });
 
@@ -215,8 +213,8 @@ test('ordnet nummerierte Bilder automatisch zu und übernimmt sie erst am Veröf
   await writeFile(join(content, 'bilder', '3.webp'), webp);
   await writeFile(join(content, 'bilder', 'fest.png'), png);
 
-  const preview = await build('2026-11-30T22:59:59Z');
-  assert.equal(preview.doors[0].content.imageUrl, '');
+  const beforeAdvent = await build('2026-11-30T22:59:59Z');
+  assert.deepEqual(beforeAdvent.doors[0], { day: 1, available: false });
   assert.ok(!(await readdir(out)).includes('media'));
 
   const first = await build('2026-11-30T23:00:00Z');

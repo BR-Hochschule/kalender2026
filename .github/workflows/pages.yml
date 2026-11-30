@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '7,37 0 1-24 12 *'
-      timezone: Europe/Berlin
+      timezone: Europe/Vienna
 
 permissions: {}
 
@@ -35,13 +35,13 @@ jobs:
       - name: Veröffentlichung testen
         run: npm run test:pages
 
-      - name: Testmodus oder Advent bestimmen
+      - name: Beginn des Adventkalenders prüfen
         id: mode
-        run: node --input-type=module -e 'import { pagesMode } from "./scripts/build-pages.mjs"; console.log("value=" + pagesMode());' >> "$GITHUB_OUTPUT"
+        run: node --input-type=module -e 'import { hasAdventStarted } from "./scripts/build-pages.mjs"; console.log("started=" + hasAdventStarted());' >> "$GITHUB_OUTPUT"
 
       - name: Privates Inhaltsrepository prüfen
         id: content
-        if: steps.mode.outputs.value == 'advent'
+        if: steps.mode.outputs.started == 'true'
         env:
           CONTENT_REPO: ${{ vars.CONTENT_REPOSITORY }}
           CONTENT_TOKEN: ${{ secrets.CONTENT_READ_TOKEN }}
