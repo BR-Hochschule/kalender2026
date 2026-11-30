@@ -5,7 +5,6 @@
   const scene = $('winter-scene');
   const dialog = $('door-dialog');
   const todayDoor = $('today-door');
-  const calendarMessage = $('calendar-message');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const doorOrder = [7, 18, 2, 15, 9, 23, 12, 4, 21, 6, 17, 10, 1, 14, 8, 24, 3, 20, 16, 5, 22, 11, 19, 13];
   const doorButtons = new Map();
@@ -153,15 +152,6 @@
       else button.removeAttribute('aria-current');
     }
 
-    let message = 'Alle verfügbaren Türchen bleiben zugänglich.';
-    if (beforeAdvent) message = 'Advent startet am 1. Dezember.';
-    else if (state.calendar.novemberTest) message = 'Die Advent-Türchen werden gerade bereitgestellt.';
-    else if (today !== null) {
-      if (!todayAvailable) message = `Türchen ${formatDay(today)} ist derzeit nicht verfügbar.`;
-      else message = `Heute öffnet Türchen ${formatDay(today)}.`;
-    }
-    setText(calendarMessage, message);
-    $('door-legend').hidden = state.calendar.preview;
     if (todayAvailable) {
       todayDoor.dataset.day = String(today);
       setText(todayDoor, `Türchen ${formatDay(today)} öffnen`);
@@ -171,9 +161,6 @@
     }
     todayDoor.hidden = !todayAvailable;
 
-    const count = state.calendar.novemberTest ? 0 : state.opened.size;
-    setText($('opened-count'), String(count));
-    $('progress-fill').style.width = `${count / 24 * 100}%`;
     setText($('year-label'), String(year));
   }
   function renderDoor(data) {
@@ -240,10 +227,9 @@
       dialog.showModal();
       dialog.scrollTop = 0;
       syncOpened(storageKey);
-      const newlyOpened = !state.opened.has(day);
       state.opened.add(day);
       writeLocal(storageKey, [...state.opened]);
-      activeDoor = { trigger, tile, announcement: newlyOpened ? `${state.opened.size} von 24 Türchen geöffnet.` : '' };
+      activeDoor = { trigger, tile };
       syncDoors();
       $('dialog-title').focus({ preventScroll: true });
     } catch (error) { toast(error.message); }
@@ -566,7 +552,6 @@
     catch {
       const error = $('error-message');
       if (!state.calendar && error.hidden) {
-        setText(calendarMessage, '');
         toast('');
         setText(error, 'Die Türchen konnten gerade nicht geladen werden.');
         error.hidden = false;
@@ -590,12 +575,11 @@
     $('dialog-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       if (!activeDoor) return;
-      const { trigger, tile, announcement } = activeDoor;
+      const { trigger, tile } = activeDoor;
       activeDoor = null;
       tile.classList.remove('is-opening');
       const returnFocus = trigger.getClientRects().length ? trigger : tile;
       returnFocus.focus();
-      if (announcement) toast(announcement);
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) updateLighting(); });
     dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
