@@ -173,6 +173,17 @@
     contentImage.alt = data.imageAlt || '';
     if (data.imageUrl) contentImage.src = data.imageUrl;
     else contentImage.removeAttribute('src');
+    const gallery = $('dialog-gallery');
+    const photos = data.gallery || [];
+    gallery.open = false;
+    gallery.hidden = photos.length === 0;
+    $('dialog-gallery-images').replaceChildren(...photos.map(photo => {
+      const image = document.createElement('img');
+      image.alt = photo.imageAlt || '';
+      image.loading = 'lazy';
+      image.src = photo.imageUrl;
+      return image;
+    }));
     const links = $('dialog-links');
     links.replaceChildren();
     for (const link of data.links || []) {

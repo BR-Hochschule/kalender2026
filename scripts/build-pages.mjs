@@ -136,7 +136,21 @@ async function readDoor(contentDir, day, number, entries) {
     const links = readLinks(entry.links);
     const image = await readImage(contentDir, number, entry.bild);
     const imageAlt = image ? cleanText(entry.bildbeschreibung ?? '', 300, 'Bildbeschreibung') : '';
-    return { content: { day, title, text, links, imageAlt, imageUrl: image ? `./${image.path}` : '' }, image };
+    const moreImages = entry.weitereBilder ?? [];
+    if (!Array.isArray(moreImages)) throw new Error('Weitere Bilder müssen als Liste angegeben werden.');
+    const gallery = [];
+    const images = image ? [image] : [];
+    for (const photo of moreImages) {
+      const name = cleanText(photo?.datei, 180, 'Bilddatei');
+      if (!name) throw new Error('Jedes weitere Bild braucht einen Dateinamen.');
+      const file = await readImage(contentDir, number, name);
+      const alt = cleanText(photo.bildbeschreibung ?? '', 300, 'Bildbeschreibung');
+      images.push(file);
+      gallery.push({ imageUrl: `./${file.path}`, imageAlt: alt });
+    }
+    const content = { day, title, text, links, imageAlt, imageUrl: image ? `./${image.path}` : '' };
+    if (gallery.length) content.gallery = gallery;
+    return { content, images };
   } catch (error) {
     // The public Actions log needs the door number and the problem, not its content.
     const message = error.code ? 'Eine Datei konnte nicht gelesen werden.' : error.message;
@@ -157,7 +171,7 @@ export async function buildPages({
   const publicEntries = publicContentDir && !previewContent
     ? await readCalendarContent(publicContentDir) : undefined;
   const doors = [];
-  const images = [];
+  const images = new Map();
   for (let day = 1; day <= 24; day++) {
     const number = String(day).padStart(2, '0');
     const due = previewContent || today >= `${year}-12-${number}`;
@@ -168,7 +182,7 @@ export async function buildPages({
       testOnly = publicEntries[day]?.nurDatumstest === true;
     }
     if (released) {
-      if (released.image) images.push(released.image);
+      for (const image of released.images) images.set(image.path, image.bytes);
       // Only content from the public repository can reach this branch before its release date.
       doors.push(testOnly
         ? { day, available: false, testContent: released.content }
@@ -187,8 +201,8 @@ export async function buildPages({
   await Promise.all(publicFiles.map(name => copyFile(join(source, name), join(out, name))));
   await writeFile(join(out, 'index.html'), html);
   await writeFile(join(out, 'calendar.json'), JSON.stringify({ year, timeZone, preview: previewContent, doors }));
-  if (images.length) await mkdir(join(out, 'media'));
-  await Promise.all(images.map(image => writeFile(join(out, image.path), image.bytes)));
+  if (images.size) await mkdir(join(out, 'media'));
+  await Promise.all(Array.from(images, ([path, bytes]) => writeFile(join(out, path), bytes)));
   return doors.filter(door => door.available).length;
 }
 

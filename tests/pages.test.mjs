@@ -228,6 +228,28 @@ test('stellt Datumstest-Beiträge ausschließlich für den Browser-Datumstest be
   assert.equal(Object.hasOwn(withRelease.doors[1], 'testContent'), false);
 });
 
+test('veröffentlicht weitere Bilder eines Türchens zusammen mit dem Hauptbild', async t => {
+  const { build, content, door, out } = await fixture(t);
+  const photo = await readFile(new URL('../public/assets/campus-advent-2026.webp', import.meta.url));
+  await writeFile(join(content, 'bilder', '2.webp'), photo);
+  await writeFile(join(content, 'bilder', '2-team.webp'), photo);
+  await door('02', {
+    bildbeschreibung: 'Hauptbild',
+    weitereBilder: [{ datei: '2-team.webp', bildbeschreibung: 'Weitere Teamfotos' }],
+  });
+
+  const before = await build('2026-12-01T14:00:00+01:00');
+  assert.deepEqual(before.doors[1], { day: 2, available: false });
+  assert.ok(!(await readdir(out)).includes('media'));
+
+  const released = await build('2026-12-02T00:00:00+01:00');
+  const second = released.doors[1].content;
+  assert.equal(second.imageAlt, 'Hauptbild');
+  assert.deepEqual(second.gallery, [{ imageUrl: second.imageUrl, imageAlt: 'Weitere Teamfotos' }]);
+  assert.deepEqual(await readFile(join(out, second.gallery[0].imageUrl)), photo);
+  assert.equal((await readdir(join(out, 'media'))).length, 1);
+});
+
 test('ordnet nummerierte Bilder automatisch zu und übernimmt sie erst am Veröffentlichungstag', async t => {
   const { content, out, door, build } = await fixture(t);
   const webp = await readFile(new URL('../public/assets/campus-advent-2026.webp', import.meta.url));

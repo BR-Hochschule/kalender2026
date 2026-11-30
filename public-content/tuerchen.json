@@ -1,15 +1,25 @@
 {
   "1": {
     "titel": "Herzlich willkommen",
-    "text": "Herzlich willkommen beim heurigen Betriebsrats-Adventkalender, bei dem wir wichtige arbeitsrechtliche Infos teilen, aber auch Einblicke in unsere sonstige Arbeit geben. Neben dem Intranet gibt es auch eine Sway-Seite, auf der wir als BR aktuelle Informationen und Aktionen gesammelt zur Verfügung stellen.",
-    "bildbeschreibung": "Fuchs, Hase und Waschbär öffnen gemeinsam ein grünes Adventfenster im Schnee.",
+    "text": "Herzlich Willkommen beim heurigen Betriebsrats-Adventkalender, bei dem wir wichtige arbeitsrechtliche Infos teilen, aber auch Einblicke in unsere sonstige Arbeit geben. Neben dem Intranet, gibt es auch eine Sway-Seite, auf der wir als BR aktuelle Informationen und Aktionen gesammelt zur Verfügung stellen.",
+    "bildbeschreibung": "Betriebsratsvorsitz in Sway mit den Porträts von Christian Halter, Christoph Stoik, Natalie Spanring-Eder und Eva Grundner.",
     "links": [
       {
         "titel": "Sway-Seite des Betriebsrats öffnen",
         "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "weitereBilder": [
+      {
+        "datei": "1-team-2.webp",
+        "bildbeschreibung": "Betriebsratsteam in Sway mit den Porträts von Franz Benczak, Florian Toifl, Josef Ruh und Andrea Zimpernik."
+      },
+      {
+        "datei": "1-team-3.webp",
+        "bildbeschreibung": "Sway-Übersicht mit Doris Helfert-Föderler, Bernhard Taufner, Natalia Hartmann und Karl Derflinger als Behindertenvertrauensperson."
+      }
+    ]
   },
   "2": {
     "titel": "Den Jahreswechsel gut planen",
@@ -19,32 +29,50 @@
     "freigeben": true
   },
   "3": {
-    "titel": "Weihnachtsangebote im Blick",
-    "text": "Wenn du vor Weihnachten ein Angebot siehst, vergleiche den Endpreis samt Versand und prüfe die Bedingungen. Bei Gutscheinen hilft es, beim Kauf gleich das Ablaufdatum zu notieren. Ein Geschenk, das du schon ausgesucht hast, lässt sich so leichter zum passenden Preis finden.",
-    "bildbeschreibung": "Eine weihnachtliche Geschenkbox mit kleinen Paketen, einem Gutschein und einem Rabattanhänger.",
+    "titel": "Corporate Benefits",
+    "text": "Corporate Benefits bündelt Mitarbeiterangebote auf einer Onlineplattform. Auf der Website des Anbieters findest du Informationen zum Angebot und zum Login.",
+    "bildbeschreibung": "Logo von corporate benefits.",
     "nurDatumstest": true,
-    "freigeben": true
+    "freigeben": true,
+    "links": [
+      {
+        "titel": "Website von Corporate Benefits öffnen",
+        "url": "https://www.corporate-benefits.at/"
+      }
+    ]
   },
   "4": {
     "titel": "Klarer Blick am Bildschirm",
     "text": "Ist dein Arbeitsplatz im Winter anders beleuchtet als im Sommer? Schau beim nächsten Einschalten des Bildschirms, ob sich eine Lampe oder das Fenster darin spiegelt. Oft reicht es, die Lichtquelle oder den Bildschirm ein wenig zu drehen. Vergrößere bei langen Texten die Schrift direkt im Browser.",
-    "bildbeschreibung": "Ein Hase mit runder Brille sitzt an einem weihnachtlich geschmückten Bildschirmarbeitsplatz.",
+    "bildbeschreibung": "Weihnachtliche Illustration einer Person mit runder Brille am Bildschirm.",
     "nurDatumstest": true,
     "freigeben": true
   },
   "5": {
-    "titel": "Ein entspannter Weihnachtseinkauf",
-    "text": "Schreib zuerst auf, was schon daheim ist. Dann genügt eine kurze Liste mit den Zutaten oder Dingen, die wirklich fehlen. Wenn mehrere Personen für ein Fest einkaufen, spart eine gemeinsame Liste doppelte Wege und sorgt dafür, dass niemand dreimal Mandarinen mitbringt.",
-    "bildbeschreibung": "Ein Einkaufswagen mit Mandarinen, Lebkuchen, Tannenzweigen und einer kleinen Einkaufskarte.",
+    "titel": "Einkaufen bei METRO",
+    "text": "Auf der Website von METRO Österreich findest du die Marktübersicht und Informationen zum Einkauf.",
+    "bildbeschreibung": "Blau-gelbes Logo von METRO.",
     "nurDatumstest": true,
-    "freigeben": true
+    "freigeben": true,
+    "links": [
+      {
+        "titel": "Website von METRO Österreich öffnen",
+        "url": "https://www.metro.at/"
+      }
+    ]
   },
   "6": {
-    "titel": "Mittagspause zum Teilen",
-    "text": "Plant diese Woche einmal eine gemeinsame Mittagspause. Wer mag, bringt etwas Kleines zum Teilen mit. Eine Mandarine, ein Stück Brot oder ein Häferl Tee reichen. Fragt bei selbst gemachten Speisen nach den Zutaten, damit alle selbst entscheiden können, was für sie passt.",
-    "bildbeschreibung": "Eine rote Karte mit Bestecksymbol steckt in einem weihnachtlichen Umschlag neben einer Jausenbox.",
+    "titel": "Edenred-Gutscheinkarten",
+    "text": "Edenred bietet digitale Karten für Gutscheine und Essenszuschüsse an. Auf der österreichischen Website findest du Informationen zu den Karten und Einlösestellen.",
+    "bildbeschreibung": "Rotes Edenred-Logo.",
     "nurDatumstest": true,
-    "freigeben": true
+    "freigeben": true,
+    "links": [
+      {
+        "titel": "Website von Edenred Österreich öffnen",
+        "url": "https://www.edenred.at/"
+      }
+    ]
   },
   "7": {
     "titel": "Mütze, Schal und ein warmer Tee",
@@ -54,25 +82,40 @@
     "freigeben": true
   },
   "8": {
-    "titel": "Den nächsten Urlaub im Blick",
-    "text": "Vielleicht träumst du bei den ersten Schneeflocken schon vom Strand. Wenn du wissen möchtest, welche Zeiten für deinen Urlaubsanspruch zählen oder wie Urlaub vereinbart wird, findest du dazu bei der Arbeiterkammer eine Übersicht.",
+    "titel": "Die sechste Urlaubswoche",
+    "text": "6. Urlaubswoche: Gesetzlich stehen allen Arbeitnehmer*innen 25 Urlaubstage pro Jahr zu (Bei 5 Arbeitstagen pro Woche). Nach 25 Dienstjahren (von denen bis zu 12 Jahre aus Vordienstzeiten und Ausbildungszeiten angerechnet werden können) erhöht sich der Urlaubsanspruch auf 6 Wochen. Ein Kollektivvertrag könnte eine schnellere Erreichung der 6. Urlaubswoche regeln.",
     "bildbeschreibung": "Ein sonniger Strand mit blauem Meer und gestreiftem Sonnenschirm, eingerahmt von winterlichen Tannenzweigen.",
-    "links": [{ "titel": "Informationen zum Urlaub bei der Arbeiterkammer", "url": "https://www.arbeiterkammer.at/beratung/arbeitundrecht/Urlaub/index.html" }],
-    "nurDatumstest": true,
+    "links": [
+      {
+        "titel": "Informationen der Arbeiterkammer zum Urlaub öffnen",
+        "url": "https://www.arbeiterkammer.at/beratung/arbeitundrecht/Urlaub/So_viel_Urlaub_bekommen_Sie.html#heading_Mehr_Urlaub_fuer_Langgediente"
+      }
+    ],
     "freigeben": true
   },
   "9": {
-    "titel": "Beruf und Familie unter einen Hut bringen",
-    "text": "Schulstart, Ferien oder Betreuungstermine lassen sich oft leichter organisieren, wenn das Team wichtige Termine früh kennt. Sprecht zum Beispiel vor einer längeren Abwesenheit ab, welche Aufgaben übergeben werden und wie dringende Fragen geklärt werden können.",
-    "bildbeschreibung": "Große und kleine Waldtiere kommen mit Schlitten und Rucksäcken am verschneiten Campus an.",
+    "titel": "Hochschule und Familie",
+    "text": "Die Hochschule Campus Wien stellt ihre familienfreundlichen Maßnahmen auf der Seite für Gender und Diversity Management vor. Dort findest du auch Informationen zum Audit hochschuleundfamilie.",
+    "bildbeschreibung": "Gütezeichen hochschuleundfamilie für eine zertifizierte familienfreundliche Hochschule.",
     "nurDatumstest": true,
-    "freigeben": true
+    "freigeben": true,
+    "links": [
+      {
+        "titel": "Öffentliche Übersicht der Hochschule Campus Wien öffnen",
+        "url": "https://www.hcw.ac.at/ueber-uns/werte/gender-diversity-management"
+      }
+    ]
   },
   "10": {
     "titel": "Kündigung durch die Arbeitgeberin oder den Arbeitgeber",
     "text": "Eine Kündigungsfrist und ein Kündigungstermin sind zwei unterschiedliche Dinge. Die Frist betrifft die Zeit bis zum Ende des Arbeitsverhältnisses, der Termin das konkrete Enddatum. Die Gewerkschaft GPA erklärt beides und beantwortet häufige Fragen zur Arbeitgeberkündigung.",
     "bildbeschreibung": "Ein Brief, ein Stift, ein Kalender und ein Paragraphenzeichen liegen neben Tannenzweigen.",
-    "links": [{ "titel": "Informationen der GPA zur Arbeitgeberkündigung", "url": "https://www.gpa.at/arbeitsrecht/kuendigung" }],
+    "links": [
+      {
+        "titel": "Informationen der GPA zur Arbeitgeberkündigung",
+        "url": "https://www.gpa.at/arbeitsrecht/kuendigung"
+      }
+    ],
     "nurDatumstest": true,
     "freigeben": true
   },
@@ -80,23 +123,37 @@
     "titel": "Wenn du selbst kündigen möchtest",
     "text": "Bevor du ein Enddatum planst, schau in deinen Dienstvertrag und den anwendbaren Kollektivvertrag. Relevant sind unter anderem Frist, Termin und Form der Kündigung. Die GPA hat häufige Fragen zur Kündigung durch Arbeitnehmer*innen zusammengestellt.",
     "bildbeschreibung": "Eine kleine Waage mit zwei Briefen steht neben einem Blatt mit einem Paragraphenzeichen.",
-    "links": [{ "titel": "Informationen der GPA zur eigenen Kündigung", "url": "https://www.gpa.at/arbeitsrecht/kuendigung" }],
+    "links": [
+      {
+        "titel": "Informationen der GPA zur eigenen Kündigung",
+        "url": "https://www.gpa.at/arbeitsrecht/kuendigung"
+      }
+    ],
     "nurDatumstest": true,
     "freigeben": true
   },
   "12": {
-    "titel": "Einvernehmliche Auflösung verstehen",
-    "text": "Wenn sich beide Seiten auf ein Ende des Arbeitsverhältnisses verständigen, lohnt sich ein genauer Blick auf die Vereinbarung. Kläre vor der Unterschrift, was etwa mit offenem Urlaub und anderen Ansprüchen passiert. Die GPA erklärt, worauf du beim Lesen achten kannst.",
+    "titel": "Einvernehmliche Auflösung",
+    "text": "Das Dienstverhältnis kann auch einvernehmlich aufgelöst werden. Bei einer einvernehmlichen Auflösung eines Arbeitsverhältnisses kann alles individuell vereinbart werden und es gelten keinerlei Vorgaben für Fristen. Das kann aber auch dazu führen, dass Ansprüche wie Postensuchtage oder eben Kündigungsfrist entfallen. Daher empfehlen wir sicherheitshalber vor Unterschrift Kontakt mit dem Betriebsrat, der Arbeiterkammer oder der Gewerkschaft aufzunehmen.",
     "bildbeschreibung": "Zwei Waldtiere in Winterschals sprechen gemeinsam über ein Schriftstück mit einem Paragraphenzeichen.",
-    "links": [{ "titel": "Informationen der GPA zur einvernehmlichen Auflösung", "url": "https://www.gpa.at/arbeitsrecht/kuendigung" }],
-    "nurDatumstest": true,
+    "links": [
+      {
+        "titel": "Informationen der GPA zur Kündigung öffnen",
+        "url": "https://www.gpa.at/arbeitsrecht/kuendigung"
+      }
+    ],
     "freigeben": true
   },
   "13": {
     "titel": "Was möchtest du den Betriebsrat fragen?",
     "text": "Gibt es eine Regelung, die du besser verstehen möchtest, oder eine Frage, die dir im Arbeitsalltag immer wieder begegnet? Schreib sie in einem Satz auf und bring ein konkretes Beispiel mit. Wenn du vorab nachlesen möchtest, findest du aktuelle Informationen und Aktionen auf unserer Sway-Seite.",
     "bildbeschreibung": "Zwei Waldtiere hängen eine Karte mit einem Fragezeichen an ein weihnachtlich geschmücktes Schwarzes Brett.",
-    "links": [{ "titel": "Sway-Seite des Betriebsrats öffnen", "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play" }],
+    "links": [
+      {
+        "titel": "Sway-Seite des Betriebsrats öffnen",
+        "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play"
+      }
+    ],
     "freigeben": true
   },
   "14": {
@@ -139,7 +196,12 @@
     "titel": "Zu Fuß durch Wien",
     "text": "Such dir für einen freien Nachmittag in der Wiener Fußwegekarte einen Park oder eine Gasse aus, an der du bisher nur vorbeigefahren bist. Eine kurze Runde reicht. Wenn du bei Schnee oder Eis unterwegs bist, wähle einen gut begehbaren Weg.",
     "bildbeschreibung": "Ein verschneiter Weg mit Fußspuren führt zwischen Laternen durch einen Wiener Park.",
-    "links": [{ "titel": "Wiener Fußwegekarte ansehen", "url": "https://www.wien.gv.at/verkehr/fusswegekarte" }],
+    "links": [
+      {
+        "titel": "Wiener Fußwegekarte ansehen",
+        "url": "https://www.wien.gv.at/verkehr/fusswegekarte"
+      }
+    ],
     "freigeben": true
   },
   "21": {
@@ -159,8 +221,14 @@
     "text": "Speichere dir diese zwei Links für nach den Feiertagen. Auf der Sway-Seite findest du aktuelle Informationen und Aktionen des Betriebsrats. Bei der Arbeiterkammer kannst du Themen wie Arbeitszeit, Urlaub und Arbeitsvertrag nachlesen.",
     "bildbeschreibung": "Eine Eule liest neben einem frostigen Fenster, an dem ein beleuchteter Papierstern hängt.",
     "links": [
-      { "titel": "Sway-Seite des Betriebsrats öffnen", "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play" },
-      { "titel": "Arbeit und Recht bei der Arbeiterkammer", "url": "https://arbeiterkammer.at/beratung/arbeitundrecht/index.html" }
+      {
+        "titel": "Sway-Seite des Betriebsrats öffnen",
+        "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play"
+      },
+      {
+        "titel": "Arbeit und Recht bei der Arbeiterkammer",
+        "url": "https://arbeiterkammer.at/beratung/arbeitundrecht/index.html"
+      }
     ],
     "freigeben": true
   },

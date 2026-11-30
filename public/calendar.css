@@ -599,6 +599,22 @@ main { padding-block: clamp(.5rem, 2vw, 1.5rem); }
 
 .dialog-link:hover { background: #102e2b; }
 
+.dialog-gallery { margin-block-start: 1rem; }
+.dialog-gallery summary {
+  max-inline-size: max-content;
+  min-block-size: 2.75rem;
+  padding-block: .6rem;
+  color: #204a46;
+  font-weight: 700;
+}
+.dialog-gallery img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-start: .75rem;
+  border-radius: .35rem;
+}
+
 @media (max-width: 59rem) {
   .door-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
