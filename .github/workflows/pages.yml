@@ -78,10 +78,15 @@ jobs:
           path: private-content
           persist-credentials: false
 
+      - name: Fällige zeitversiegelte Inhalte öffnen
+        if: steps.content.outputs.configured != 'true'
+        run: |
+          calendar_content="$RUNNER_TEMP/kalender-inhalte"
+          python3 scripts/scheduled-content.py unpack "$calendar_content"
+          printf 'ADVENT_CONTENT_DIR=%s\n' "$calendar_content" >> "$GITHUB_ENV"
+
       - name: Kalender bauen
-        env:
-          ADVENT_CONTENT_DIR: private-content
-        run: npm run build:pages
+        run: ADVENT_CONTENT_DIR="${ADVENT_CONTENT_DIR:-private-content}" npm run build:pages
 
       - name: Ausschließlich die öffentliche Website bereitstellen
         uses: actions/upload-pages-artifact@v3
