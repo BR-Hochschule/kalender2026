@@ -2,13 +2,15 @@
 
 Der öffentliche Adventkalender läuft auf GitHub Pages. Besucherinnen und Besucher brauchen kein Konto. Geöffnete Türchen bleiben im jeweiligen Browser gespeichert. Das Winterfoto, die Beleuchtung nach Tageszeit und der Schneefall funktionieren direkt im Browser.
 
-Die Redaktion arbeitet im privaten GitHub-Repository. GitHub Actions stellt den Kalender mit den inzwischen fälligen Türchen und ihren Bildern bereit. Geplante Läufe sind am 1. bis 24. Dezember um 00:07 und 00:37 Uhr Wiener Ortszeit (`Europe/Vienna`). Ein Lauf kann sich bei GitHub verzögern. Geschlossene Türchen enthalten in der öffentlichen Ausgabe keine Texte, Links oder Bilder.
+Die Redaktion arbeitet im privaten GitHub-Repository. GitHub Actions stellt die fälligen privaten Türchen mit ihren Bildern bereit. Geplante Läufe sind am 1. bis 24. Dezember um 00:07 und 00:37 Uhr Wiener Ortszeit (`Europe/Vienna`). Ein Lauf kann sich bei GitHub verzögern. Private Texte, Links und Bilder gelangen frühestens am jeweiligen Dezembertag in die öffentliche Ausgabe.
 
 ## Freigabe im Dezember
 
 Der öffentliche Kalender startet am 1. Dezember 2026. Er markiert das verfügbare Türchen des jeweiligen Tages. Freigegebene Türchen aus den Vortagen bleiben zugänglich. Unbefüllte Türchen und Entwürfe bleiben geschlossen.
 
 Einträge aus dem privaten Inhaltsrepository haben Vorrang. Für Türchen 1 liegt der bereits veröffentlichte Begrüßungstext mit Sway-Link auch in `public-content/tuerchen.json` vor. Inhalte, die erst am jeweiligen Dezembertag sichtbar sein sollen, gehören in das private Inhaltsrepository.
+
+Bereits öffentliche Inhalte aus `public-content/` kannst du vorab prüfen. Stelle dafür mit dem Browserwerkzeug das JavaScript-Datum auf den gewünschten Dezembertag und lade den Kalender neu.
 
 Schneefall und Tagesbeleuchtung starten beim Laden. Die Beleuchtung wechselt auch bei offenem Kalender automatisch. Mit dem Schneeflocken-Symbol im Kalender lässt sich der Schneefall anhalten und wieder einschalten. Bei reduzierter Bewegung fallen weniger Flocken und sie bewegen sich langsamer.
 

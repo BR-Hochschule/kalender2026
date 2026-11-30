@@ -154,7 +154,7 @@ export async function buildPages({
   const today = dateKey(now);
   const adventStarted = today >= `${year}-12-01`;
   const entries = contentDir && (previewContent || adventStarted) ? await readCalendarContent(contentDir) : undefined;
-  const publicEntries = publicContentDir && !previewContent && adventStarted
+  const publicEntries = publicContentDir && !previewContent
     ? await readCalendarContent(publicContentDir) : undefined;
   const doors = [];
   const images = [];
@@ -162,12 +162,13 @@ export async function buildPages({
     const number = String(day).padStart(2, '0');
     const due = previewContent || today >= `${year}-12-${number}`;
     let released = contentDir && due ? await readDoor(contentDir, day, number, entries) : undefined;
-    if (released === undefined && publicEntries && due) {
+    if (released === undefined && publicEntries) {
       released = await readDoor(publicContentDir, day, number, publicEntries);
     }
     if (released) {
       if (released.image) images.push(released.image);
-      doors.push({ day, available: true, content: released.content });
+      // Only content from the public repository can reach this branch before its release date.
+      doors.push({ day, available: due, content: released.content });
     } else {
       doors.push({ day, available: false });
     }

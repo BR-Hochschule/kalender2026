@@ -160,7 +160,7 @@ test('zeigt private Türchen vor ihrem Datum in der lokalen Inhaltsvorschau', as
   assert.ok(!(await readdir(out)).includes('media'));
 });
 
-test('verwendet ab dem Dezembertag den öffentlichen Eintrag, wenn kein privater vorliegt', async t => {
+test('stellt öffentliche Einträge für den Browsertest bereit und hält private Inhalte bis zu ihrem Datum zurück', async t => {
   const { build, content } = await fixture(t);
   const publicContentDir = join(content, 'public');
   await mkdir(publicContentDir);
@@ -176,16 +176,21 @@ test('verwendet ab dem Dezembertag den öffentlichen Eintrag, wenn kein privater
 
   const november = await build('2026-11-30T22:59:59Z', { publicContentDir });
   assert.equal(november.doors.some(door => door.available), false);
-  assert.doesNotMatch(JSON.stringify(november), /Öffentlicher Adventsgruß|Zweiter Adventsgruß|Privater Dezembergruß|Späterer privater Gruß/);
+  assert.equal(november.doors[0].content.text, 'Öffentlicher Adventsgruß');
+  assert.deepEqual(november.doors[0].content.links, [{ label: 'Weitere Infos', url }]);
+  assert.equal(november.doors[1].content.title, 'Zweiter Adventsgruß');
+  assert.doesNotMatch(JSON.stringify(november), /Privater Dezembergruß|Späterer privater Gruß/);
 
   const december = await build('2026-11-30T23:00:00Z', { publicContentDir });
   assert.equal(december.doors[0].content.title, 'Privater Dezembergruß');
-  assert.deepEqual(december.doors[1], { day: 2, available: false });
+  assert.equal(december.doors[1].available, false);
+  assert.equal(december.doors[1].content.title, 'Zweiter Adventsgruß');
+  assert.doesNotMatch(JSON.stringify(december), /Späterer privater Gruß/);
 
   const withoutPrivateContent = await build('2026-11-30T23:00:00Z', { publicContentDir, contentDir: undefined });
   assert.equal(withoutPrivateContent.doors[0].content.text, 'Öffentlicher Adventsgruß');
   assert.deepEqual(withoutPrivateContent.doors[0].content.links, [{ label: 'Weitere Infos', url }]);
-  assert.deepEqual(withoutPrivateContent.doors[1], { day: 2, available: false });
+  assert.equal(withoutPrivateContent.doors[1].available, false);
 });
 
 test('verhindert das Kopieren von Bildpfaden außerhalb des privaten Bilderordners', async t => {

@@ -37,17 +37,20 @@
     if (!response.ok) throw new Error(data.error || 'Das Türchen konnte gerade nicht geladen werden.');
     return data;
   }
-  function serverDateParts() {
-    const now = new Date(Date.now() + state.serverOffset);
+  function calendarDateParts() {
+    const now = pages ? new Date() : new Date(Date.now() + state.serverOffset);
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: state.calendar?.timeZone || 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now);
     return Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
   }
   function doorMetadata(day) {
     return state.calendar?.doors.find(door => door.day === day);
   }
-  function canOpen(day, date = serverDateParts()) {
+  function canOpen(day, date = calendarDateParts()) {
+    const door = doorMetadata(day);
     // A cached response from the November test must never unlock example doors.
-    if (!doorMetadata(day)?.available || state.calendar.novemberTest) return false;
+    if (!door || state.calendar.novemberTest) return false;
+    // Pages can include already-public content before the scheduled date.
+    if (!door.available && !(pages && door.content)) return false;
     const { year, preview } = state.calendar;
     return preview || date.year > year || (date.year === year && date.month === 12 && date.day >= day);
   }
@@ -66,7 +69,7 @@
   }
   function updateLighting() {
     clearTimeout(phaseTimer);
-    const phase = phaseForHour(serverDateParts().hour);
+    const phase = phaseForHour(calendarDateParts().hour);
     if (scene.dataset.phase !== phase) scene.dataset.phase = phase;
     const untilNextMinute = 60_000 - (Date.now() + state.serverOffset) % 60_000;
     phaseTimer = setTimeout(updateLighting, untilNextMinute + 50);
@@ -101,7 +104,7 @@
     $('building-doors').replaceChildren(...doorButtons.values());
   }
   function syncDoors() {
-    const date = serverDateParts();
+    const date = calendarDateParts();
     const year = state.calendar.year;
     const beforeAdvent = !state.calendar.preview && (date.year < year || (date.year === year && date.month < 12));
     const isAdventDay = date.year === year && date.month === 12 && date.day <= 24;
