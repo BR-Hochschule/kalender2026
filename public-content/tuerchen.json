@@ -35,16 +35,16 @@
   },
   "3": {
     "titel": "Corporate Benefits",
-    "text": "Corporate Benefits bündelt Mitarbeiterangebote auf einer Onlineplattform. Auf der Website des Anbieters findest du Informationen zum Angebot und zum Login.",
+    "text": "Plattform mit Angeboten für die Belegschaft der Hochschule Campus Wien Registrierung per HCW-Mailadresse oder privater Mailadresse und Registerierungscode: Betriebsrat_#924",
     "bildbeschreibung": "Logo von corporate benefits.",
-    "nurDatumstest": true,
-    "freigeben": true,
     "links": [
       {
-        "titel": "Website von Corporate Benefits öffnen",
-        "url": "https://www.corporate-benefits.at/"
+        "titel": "Corporate Benefits öffnen",
+        "url": "https://hcw.mitarbeiterangebote.at"
       }
-    ]
+    ],
+    "freigeben": true,
+    "nurDatumstest": true
   },
   "4": {
     "titel": "Bildschirmbrille",
