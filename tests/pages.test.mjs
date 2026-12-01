@@ -24,6 +24,18 @@ async function fixture(t) {
   return { content, out, door, build };
 }
 
+test('bindet GoatCounter in die öffentliche Seite ein und hält die Inhaltsvorschau lokal', async t => {
+  const { build, out } = await fixture(t);
+  const timestamp = '2026-12-01T10:00:00+01:00';
+  await build(timestamp);
+  const published = await readFile(join(out, 'index.html'), 'utf8');
+  assert.match(published, /data-goatcounter="https:\/\/br-hcw\.goatcounter\.com\/count" async src="https:\/\/gc\.zgo\.at\/count\.js"/);
+
+  await build(timestamp, { previewContent: true });
+  const preview = await readFile(join(out, 'index.html'), 'utf8');
+  assert.doesNotMatch(preview, /goatcounter|gc\.zgo\.at/);
+});
+
 test('veröffentlicht Text, Links und Bilder erst ab Mitternacht in Wien', async t => {
   const { content, out, door, build } = await fixture(t);
   const firstImage = await readFile(new URL('../public/assets/campus-advent-2026.webp', import.meta.url));

@@ -193,8 +193,10 @@ export async function buildPages({
   }
 
   const source = join(root, 'public');
+  const analytics = previewContent ? '' : '  <script data-goatcounter="https://br-hcw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n';
   const html = (await readFile(join(source, 'index.html'), 'utf8'))
-    .replace('<body>', '<body data-calendar-mode="pages">');
+    .replace('<body>', '<body data-calendar-mode="pages">')
+    .replace('</head>', `${analytics}</head>`);
 
   await rm(out, { recursive: true, force: true });
   await mkdir(join(out, 'assets'), { recursive: true });
