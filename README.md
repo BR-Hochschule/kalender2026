@@ -12,7 +12,7 @@ Einträge aus dem privaten Inhaltsrepository haben Vorrang. Für Türchen 1 lieg
 
 Bereits öffentliche Inhalte aus `public-content/` kannst du vorab prüfen. Stelle dafür mit dem Browserwerkzeug das JavaScript-Datum auf den gewünschten Dezembertag und lade den Kalender neu.
 
-Ohne konfiguriertes privates Repository verwendet GitHub für Türchen 3 das zeitgebunden verschlüsselte Paket in `scheduled-content/03.tle`. Der [Zeitdienst drand](https://github.com/drand/tlock) gibt den Schlüssel am 3. Dezember ab Mitternacht in Wien frei. Der nächste Veröffentlichungslauf übernimmt den Text, den Link und das Bild in den Kalender. Für die Bearbeitung und Vorschau liegt das Original in `private-content/`. Auf Linux x86-64 lässt sich das Paket vor dem Freigabedatum mit `python3 scripts/scheduled-content.py seal 3` neu erzeugen. Das Skript verwendet den Eintrag in `tuerchen.json` und das nummerierte WebP-Bild in `bilder/`.
+Ohne konfiguriertes privates Repository kann GitHub fällige, zeitgebunden verschlüsselte Pakete aus `scheduled-content/` öffnen. Der [Zeitdienst drand](https://github.com/drand/tlock) gibt den jeweiligen Schlüssel am vorgesehenen Dezembertag ab Mitternacht in Wien frei. Auf Linux x86-64 erzeugt `python3 scripts/scheduled-content.py seal TAG` ein solches Paket aus dem Eintrag in `private-content/tuerchen.json` und dem nummerierten WebP-Bild in `private-content/bilder/`.
 
 Schneefall und Tagesbeleuchtung starten beim Laden. Die Beleuchtung wechselt auch bei offenem Kalender automatisch. Mit dem Schneeflocken-Symbol im Kalender lässt sich der Schneefall anhalten und wieder einschalten. Bei reduzierter Bewegung fallen weniger Flocken und sie bewegen sich langsamer.
 

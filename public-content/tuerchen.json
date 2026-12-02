@@ -34,17 +34,16 @@
     "freigeben": true
   },
   "3": {
-    "titel": "Corporate Benefits",
-    "text": "Plattform mit Angeboten für die Belegschaft der Hochschule Campus Wien Registrierung per HCW-Mailadresse oder privater Mailadresse und Registerierungscode: Betriebsrat_#924",
-    "bildbeschreibung": "Logo von corporate benefits.",
+    "titel": "3. Dezember – Internationaler Tag der Menschen mit Behinderungen",
+    "text": "„Inklusion ist kein Geschenk, das man auspackt, sondern eine Haltung, die man jeden Tag lebt.“\n\nVielleicht ist genau die Adventzeit ein guter Anlass, darüber nachzudenken, wie wir miteinander umgehen.\n\nEin freundliches Wort, ein wenig Geduld, gegenseitige Rücksichtnahme oder die Bereitschaft, aufeinander zuzugehen: Oft sind es die kleinen Dinge, die Großes bewirken.\n\nWir als Behindertenvertrauenspersonen wünschen uns eine Arbeitswelt, in der Vielfalt selbstverständlich ist, Barrieren keinen Platz haben und jeder Mensch dazugehören kann.\n\n🎄 Lasst uns gemeinsam dafür sorgen, dass niemand außen vor bleibt!\n\nEine schöne und inklusive Adventzeit wünschen euch\n\neure Behindertenvertrauenspersonen\nGabriele Colakov und Karl Derflinger",
+    "bildbeschreibung": "Vier Kolleg*innen dekorieren Tannenzweige mit Papiersternen. Eine Person nutzt einen Rollstuhl, eine trägt ein Hörgerät.",
     "links": [
       {
-        "titel": "Corporate Benefits öffnen",
-        "url": "https://hcw.mitarbeiterangebote.at"
+        "titel": "Kontakt zu den Behindertenvertrauenspersonen im Intranet",
+        "url": "https://intranet.hcw.ac.at/organisationseinheiten/betriebsrat/kontakt-behindertenvertrauensperson/"
       }
     ],
-    "freigeben": true,
-    "nurDatumstest": true
+    "freigeben": true
   },
   "4": {
     "titel": "Bildschirmbrille",
@@ -157,13 +156,13 @@
     "freigeben": true
   },
   "13": {
-    "titel": "Was möchtest du den Betriebsrat fragen?",
-    "text": "Gibt es eine Regelung, die du besser verstehen möchtest, oder eine Frage, die dir im Arbeitsalltag immer wieder begegnet? Schreib sie in einem Satz auf und bring ein konkretes Beispiel mit. Wenn du vorab nachlesen möchtest, findest du aktuelle Informationen und Aktionen auf unserer Sway-Seite.",
-    "bildbeschreibung": "Zwei Waldtiere hängen eine Karte mit einem Fragezeichen an ein weihnachtlich geschmücktes Schwarzes Brett.",
+    "titel": "Corporate Benefits",
+    "text": "Plattform mit Angeboten für die Belegschaft der Hochschule Campus Wien Registrierung per HCW-Mailadresse oder privater Mailadresse und Registerierungscode: Betriebsrat_#924",
+    "bildbeschreibung": "Logo von corporate benefits.",
     "links": [
       {
-        "titel": "Sway-Seite des Betriebsrats öffnen",
-        "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play"
+        "titel": "Corporate Benefits öffnen",
+        "url": "https://hcw.mitarbeiterangebote.at"
       }
     ],
     "freigeben": true
