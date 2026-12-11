@@ -118,8 +118,8 @@
     "freigeben": true
   },
   "10": {
-    "titel": "Kündigung durch die Arbeitgeberin oder den Arbeitgeber",
-    "text": "Eine Kündigungsfrist und ein Kündigungstermin sind zwei unterschiedliche Dinge. Die Frist betrifft die Zeit bis zum Ende des Arbeitsverhältnisses, der Termin das konkrete Enddatum. Die Gewerkschaft GPA erklärt beides und beantwortet häufige Fragen zur Arbeitgeberkündigung.",
+    "titel": "Kündigung durch die Dienstgeberin",
+    "text": "Kündigungen durch die Dienstgeberin werden an unserer Fachhochschule laut Dienstvertrag zum Monatsende wirksam, die Kündigungsfristen betragen nach Ausspruch der Kündigung je nach Dauer der Beschäftigung zwischen 6 Wochen und 5 Monaten.",
     "bildbeschreibung": "Ein Brief, ein Stift, ein Kalender und ein Paragraphenzeichen liegen neben Tannenzweigen.",
     "links": [
       {
@@ -127,12 +127,11 @@
         "url": "https://www.gpa.at/arbeitsrecht/kuendigung"
       }
     ],
-    "nurDatumstest": true,
     "freigeben": true
   },
   "11": {
-    "titel": "Wenn du selbst kündigen möchtest",
-    "text": "Bevor du ein Enddatum planst, schau in deinen Dienstvertrag und den anwendbaren Kollektivvertrag. Relevant sind unter anderem Frist, Termin und Form der Kündigung. Die GPA hat häufige Fragen zur Kündigung durch Arbeitnehmer*innen zusammengestellt.",
+    "titel": "Kündigung durch Dienstnehmer*innen",
+    "text": "Für Kündigungen durch Dienstnehmer*innen gelten an unserer Hochschule laut Dienstvertrag dieselben Fristen, wie bei der Kündigung durch die Dienstgeberin. Das sind 6 Wochen bis 5 Monate.",
     "bildbeschreibung": "Eine kleine Waage mit zwei Briefen steht neben einem Blatt mit einem Paragraphenzeichen.",
     "links": [
       {
@@ -140,7 +139,6 @@
         "url": "https://www.gpa.at/arbeitsrecht/kuendigung"
       }
     ],
-    "nurDatumstest": true,
     "freigeben": true
   },
   "12": {
@@ -157,7 +155,7 @@
   },
   "13": {
     "titel": "Corporate Benefits",
-    "text": "Plattform mit Angeboten für die Belegschaft der Hochschule Campus Wien Registrierung per HCW-Mailadresse oder privater Mailadresse und Registerierungscode: Betriebsrat_#924",
+    "text": "Plattform mit Angeboten für die Belegschaft der Hochschule Campus Wien.\n\nRegistrierung per HCW-Mailadresse oder privater Mailadresse und Registrierungscode: Betriebsrat_#924",
     "bildbeschreibung": "Logo von corporate benefits.",
     "links": [
       {
