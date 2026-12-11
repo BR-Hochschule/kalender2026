@@ -166,84 +166,99 @@
     "freigeben": true
   },
   "14": {
-    "titel": "Eine kleine Winterpause",
-    "text": "Wenn es sich heute ausgeht, geh in deiner Pause einmal kurz vor die Tür. Vielleicht fällt dir unterwegs Eis an einem Geländer, ein geschmückter Eingang oder das Licht in einem Fenster auf. Zu zweit lässt sich daraus ein kleiner Spaziergang machen, auch wenn nur Zeit für eine Runde ums Haus ist.",
-    "bildbeschreibung": "Ein Eichhörnchen und ein Hase machen bei einer verschneiten Parkbank eine Pause.",
+    "titel": "Das neue Betriebsratsbüro",
+    "text": "Seit Kurzem verfügt der Betriebsrat über ein eigenes Büro (B.2.36). Dort treffen sich Arbeitsgruppen von Betriebsrät*innen und finden Beratungen statt.\n\nAb Jänner ist auch ein wöchentlicher Journaldienst geplant: montags von 11 bis 12 Uhr und donnerstags von 13 bis 14 Uhr. Ihr könnt ohne Voranmeldung vorbeikommen.",
     "freigeben": true
   },
   "15": {
-    "titel": "Ein Danke, das ankommt",
-    "text": "Denk an jemanden, der dir dieses Jahr etwas leichter gemacht hat. Ein konkretes Danke bleibt oft länger hängen als allgemeines Lob. „Danke, dass du mir beim ersten Dienst die Abläufe gezeigt hast. Dadurch habe ich mich gleich sicherer gefühlt.“ Ein solcher Satz passt auf eine Karte, in eine Nachricht oder zu einem kurzen Gespräch am Gang.",
-    "bildbeschreibung": "Zwei Pfoten in Fäustlingen reichen einander eine Karte mit einem roten Stern.",
+    "titel": "Büroeröffnung mit Pop-up-Weihnachtsrave",
+    "text": "Am Donnerstag, 17. Dezember, feiern wir die Eröffnung des Büros und den Ausklang des Jahres mit einem Pop-up-Weihnachtsrave.\n\nAb 15:00 Uhr gibt es Drinks und Snacks, solange der Vorrat reicht. Das geplante Ende ist um 20:00 Uhr. Komm vorbei!",
     "freigeben": true
   },
   "16": {
-    "titel": "Gut ins Gespräch kommen",
-    "text": "Für ein schwieriges Gespräch kannst du dir drei Sätze vorbereiten. Notier dir, was passiert ist, wie es sich auf deinen Arbeitsalltag auswirkt und was ein hilfreicher nächster Schritt wäre. Wenn du dir Zeit zum Zuhören lässt und das Ergebnis am Ende kurz zusammenfasst, wissen beide Seiten, wie es weitergeht.",
-    "bildbeschreibung": "Ein Fuchs und eine Eule sprechen auf Augenhöhe bei einer Tasse Tee miteinander.",
-    "freigeben": true
-  },
-  "17": {
-    "titel": "Ein guter erster Tag",
-    "text": "Wer neu am Campus ist, muss viele Namen, Wege und Abläufe auf einmal kennenlernen. Zeig einer neuen Person, wo das Team Pause macht, wen man bei einer ersten Frage ansprechen kann oder wie man zum nächsten Besprechungsraum kommt. Eine Einladung zum gemeinsamen Mittagessen kann den Einstieg leichter machen.",
-    "bildbeschreibung": "Ein Fuchs begrüßt einen Igel am geschmückten Campuseingang.",
-    "freigeben": true
-  },
-  "18": {
-    "titel": "Warmer Apfelpunsch für zwei",
-    "text": "Du brauchst 500 ml Apfelsaft, eine Zimtstange, zwei Gewürznelken und ein Stück Schale einer gut gewaschenen Bio-Orange. Erwärme alles in einem kleinen Topf. Lass den Punsch bei niedriger Hitze etwa zehn Minuten ziehen und nimm die Gewürze und die Orangenschale heraus. Auf zwei Häferl verteilen und warm genießen.",
-    "bildbeschreibung": "Zwei dampfende Häferl Apfelpunsch stehen neben Apfelscheiben, Orange und Zimtstangen.",
-    "freigeben": true
-  },
-  "19": {
-    "titel": "Eine kleine Idee fürs Team",
-    "text": "Was könnte euch im nächsten Jahr gemeinsam Arbeit ersparen? Vielleicht ein klarer Ablageort für häufig gebrauchte Vorlagen, eine kurze Checkliste für wiederkehrende Aufgaben oder eine bessere Übergabe zwischen zwei Teams. Sucht euch eine Änderung aus, die ihr im Jänner für zwei Wochen ausprobieren könnt. Danach entscheidet ihr gemeinsam, ob sie euch hilft.",
-    "bildbeschreibung": "Drei Waldtiere sammeln Ideen auf bunten Karten an einem weihnachtlich geschmückten Tisch.",
-    "freigeben": true
-  },
-  "20": {
-    "titel": "Zu Fuß durch Wien",
-    "text": "Such dir für einen freien Nachmittag in der Wiener Fußwegekarte einen Park oder eine Gasse aus, an der du bisher nur vorbeigefahren bist. Eine kurze Runde reicht. Wenn du bei Schnee oder Eis unterwegs bist, wähle einen gut begehbaren Weg.",
-    "bildbeschreibung": "Ein verschneiter Weg mit Fußspuren führt zwischen Laternen durch einen Wiener Park.",
+    "titel": "Krankenstand und Pflegefreistellung",
+    "text": "Das „Informationsblatt Abwesenheiten“ beschreibt unter anderem die Vorgangsweise bei Krankenständen. Der Krankenstand ist am ersten Tag dem Arbeitgeber zu melden. Ab dem 3. Tag ist eine ärztliche Bestätigung vorzulegen. Diese Regelung gilt auch für Pflegefreistellungen.",
     "links": [
       {
-        "titel": "Wiener Fußwegekarte ansehen",
-        "url": "https://www.wien.gv.at/verkehr/fusswegekarte"
+        "titel": "Informationsblatt Abwesenheiten öffnen",
+        "url": "https://portal.hcw.ac.at/webservices/portaltoenabler/enablergetdocument.aspx?id=1761"
       }
     ],
     "freigeben": true
   },
+  "17": {
+    "titel": "Das neue Leistungsprämiensystem",
+    "text": "Im Sommer 2026 wurde das neue Leistungsprämiensystem an der HCW erstmals angewendet. Die Informationen dazu finden sich kompakt in diesem Onepager.",
+    "links": [
+      {
+        "titel": "Onepager zum Leistungsprämiensystem öffnen",
+        "url": "https://portal.hcw.ac.at/webservices/portaltoenabler/enablergetdocument.aspx?id=2688"
+      }
+    ],
+    "freigeben": true
+  },
+  "18": {
+    "titel": "Gewerkschaftliche Betriebsgruppe an der HCW",
+    "text": "Am 16.11. wurde die Gewerkschaftliche Betriebsgruppe Hochschule Campus Wien (GPA) gegründet. Die Betriebsgruppe steht Gewerkschaftsmitgliedern der Gewerkschaft der Privatangestellten offen. Die Betriebsgruppe wird sich weiterhin treffen und gewerkschaftliche Themen und Aktivitäten (z. B. Kollektivvertrag) diskutieren.\n\nWenn du Interesse hast, melde dich bei betriebsrat@hcw.ac.at. Wir regen alle Mitarbeiter*innen an, Mitglied bei der GPA zu werden. Die Mitgliedschaft bietet Rechtsschutz und Ersatz für Verdienstausfall im Streikfall und hilft uns beim Engagement für den Kollektivvertrag.",
+    "links": [
+      {
+        "titel": "Mitglied bei der GPA werden",
+        "url": "https://www.gpa.at/mitglied-werden"
+      }
+    ],
+    "freigeben": true
+  },
+  "19": {
+    "titel": "Sonderurlaub bei Dienstverhinderung",
+    "text": "Zwei freie Tage bei Umzug? Diese und andere Sonderurlaubstage sind in der BV Dienstverhinderungen geregelt.",
+    "links": [
+      {
+        "titel": "Betriebsvereinbarung zu Dienstverhinderungen öffnen",
+        "url": "https://intranet.hcw.ac.at/wp-content/knowledge-base/BV_Dienstverhinderung_01082022-1.pdf"
+      }
+    ],
+    "freigeben": true
+  },
+  "20": {
+    "titel": "Arbeitszeit und Überstunden in BMD",
+    "freigeben": false
+  },
   "21": {
-    "titel": "Drei Momente aus diesem Jahr",
-    "text": "Nimm dir kurz Zeit und schreib drei Dinge auf. Etwas, das du gelernt hast. Etwas, das ihr gemeinsam geschafft habt. Und etwas, für das du dir im nächsten Jahr mehr Zeit wünschst. Wenn du einen dieser Momente mit jemandem teilst, der dabei war, könnt ihr gemeinsam zurückblicken.",
-    "bildbeschreibung": "Zwei Pfoten blättern in einem Erinnerungsalbum mit kleinen Winterszenen.",
+    "titel": "Dienstreisen mit der Bahn",
+    "text": "Wusstest du, dass du bei einer Dienstreise per Bahn ab zwei Stunden Reisezeit Anspruch auf die erste Klasse hast? Zusätzlich werden bei Dienstreisen in der Bahn die ersten vier Stunden nach der täglichen Normalarbeitszeit als passive Reisezeit im Verhältnis 1:1 gewertet.",
+    "links": [
+      {
+        "titel": "Betriebsvereinbarung zu Dienstreisen öffnen",
+        "url": "https://intranet.hcw.ac.at/wp-content/knowledge-base/BV-Dienstreisen-2025-01-01.pdf"
+      }
+    ],
     "freigeben": true
   },
   "22": {
-    "titel": "Eine klare Übergabe vor den Feiertagen",
-    "text": "Eine kurze Übergabe kann Rückfragen in der freien Zeit ersparen. Halte fest, was erledigt ist, welche Termine anstehen und wo die nötigen Unterlagen liegen. Klärt gemeinsam, wer dringende Dinge übernimmt und was bis zur Rückkehr warten kann. Drei verständliche Stichpunkte sind oft hilfreicher als eine lange Liste.",
-    "bildbeschreibung": "Zwei Waldtiere übergeben ein Klemmbrett mit drei Häkchen.",
+    "titel": "Interne Konfliktberatung",
+    "text": "Gibt es Konflikte im Team? Wir haben ausgebildete interne Konfliktberater*innen an der HCW, die niederschwellig helfen können und vermittelnd zur Seite stehen.",
+    "links": [
+      {
+        "titel": "Interne Konfliktberatung im Intranet öffnen",
+        "url": "https://intranet.hcw.ac.at/organisationseinheiten/personalmanagement/gesundheitsmanagement-campus-vital/interne-konfliktberaterinnen/"
+      }
+    ],
     "freigeben": true
   },
   "23": {
-    "titel": "Wichtige Anlaufstellen griffbereit",
-    "text": "Speichere dir diese zwei Links für nach den Feiertagen. Auf der Sway-Seite findest du aktuelle Informationen und Aktionen des Betriebsrats. Bei der Arbeiterkammer kannst du Themen wie Arbeitszeit, Urlaub und Arbeitsvertrag nachlesen.",
-    "bildbeschreibung": "Eine Eule liest neben einem frostigen Fenster, an dem ein beleuchteter Papierstern hängt.",
+    "titel": "Zeit für ein Sabbatical",
+    "text": "Interesse an einer längeren Auszeit? Im Rahmen eines ein- bis fünfjährigen Sabbaticals kann ein Freizeitblock von drei bis zwölf Monaten angespart werden. Nähere Infos stehen in der BV.",
     "links": [
       {
-        "titel": "Sway-Seite des Betriebsrats öffnen",
-        "url": "https://sway.cloud.microsoft/GuYVwNYTAgY4SbWu?ref=Link&loc=play"
-      },
-      {
-        "titel": "Arbeit und Recht bei der Arbeiterkammer",
-        "url": "https://arbeiterkammer.at/beratung/arbeitundrecht/index.html"
+        "titel": "Betriebsvereinbarung zum Sabbatical öffnen",
+        "url": "https://intranet.hcw.ac.at/wp-content/knowledge-base/BV_Sabbatical-Stand-20130831-mU.pdf"
       }
     ],
     "freigeben": true
   },
   "24": {
-    "titel": "Frohe Feiertage vom Betriebsrat",
-    "text": "Danke, dass du uns durch den Advent begleitet hast. Wir wünschen dir frohe Feiertage und Zeit für die Menschen und Dinge, die dir guttun. Ein herzliches Danke an alle, die auch an den Feiertagen für andere da sind. Komm gut ins neue Jahr!\n\nDein Betriebsrat der Hochschule Campus Wien",
+    "titel": "Frohe Weihnachten!",
+    "text": "Euer Betriebsrat wünscht frohe Weihnachten und einen guten Rutsch!",
     "bildbeschreibung": "Viele Waldtiere kommen auf einem verschneiten Campusplatz mit einem leuchtenden Weihnachtsbaum zusammen.",
     "freigeben": true
   }
