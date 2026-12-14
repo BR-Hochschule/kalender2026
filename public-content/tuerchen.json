@@ -163,7 +163,13 @@
         "url": "https://hcw.mitarbeiterangebote.at"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "weitereBilder": [
+      {
+        "datei": "13-journaldienst.png",
+        "bildbeschreibung": "Journaldienst im Betriebsratsbüro: montags 11 bis 12 Uhr und donnerstags 13 bis 14 Uhr. Ohne Voranmeldung."
+      }
+    ]
   },
   "14": {
     "titel": "Das neue Betriebsratsbüro",
