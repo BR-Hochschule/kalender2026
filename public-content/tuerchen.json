@@ -163,19 +163,13 @@
         "url": "https://hcw.mitarbeiterangebote.at"
       }
     ],
-    "freigeben": true,
-    "weitereBilder": [
-      {
-        "datei": "13-journaldienst.png",
-        "bildbeschreibung": "Journaldienst im Betriebsratsbüro: montags 11 bis 12 Uhr und donnerstags 13 bis 14 Uhr. Ohne Voranmeldung."
-      }
-    ]
+    "freigeben": true
   },
   "14": {
     "titel": "Das neue Betriebsratsbüro",
     "text": "Seit Kurzem verfügt der Betriebsrat über ein eigenes Büro (B.2.36). Dort treffen sich Arbeitsgruppen von Betriebsrät*innen und finden Beratungen statt.\n\nAb Jänner ist auch ein wöchentlicher Journaldienst geplant: montags von 11 bis 12 Uhr und donnerstags von 13 bis 14 Uhr. Ihr könnt ohne Voranmeldung vorbeikommen.",
     "freigeben": true,
-    "bildbeschreibung": "Tür zum Betriebsratsbüro mit dem Schild „Betriebsrat | Works Council“ und der Raumnummer B.2.36."
+    "bildbeschreibung": "Journaldienst im Betriebsratsbüro: montags 11 bis 12 Uhr und donnerstags 13 bis 14 Uhr. Ohne Voranmeldung."
   },
   "15": {
     "titel": "Büroeröffnung mit Pop-up-Weihnachtsrave",
