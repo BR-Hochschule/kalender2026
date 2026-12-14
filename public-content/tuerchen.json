@@ -186,7 +186,8 @@
         "url": "https://portal.hcw.ac.at/webservices/portaltoenabler/enablergetdocument.aspx?id=1761"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "bildbeschreibung": "Ein Fuchs mit Decke und Tee sitzt neben einem Kalender und einem ärztlichen Formular."
   },
   "17": {
     "titel": "Das neue Leistungsprämiensystem",
@@ -197,7 +198,8 @@
         "url": "https://portal.hcw.ac.at/webservices/portaltoenabler/enablergetdocument.aspx?id=2688"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "bildbeschreibung": "Eine Eule und ein Igel betrachten ein Blatt mit einem goldenen Stern und einem Diagramm."
   },
   "18": {
     "titel": "Gewerkschaftliche Betriebsgruppe an der HCW",
@@ -208,7 +210,8 @@
         "url": "https://www.gpa.at/mitglied-werden"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "bildbeschreibung": "Waldtiere treffen sich zu einem Gespräch am weihnachtlich geschmückten Tisch."
   },
   "19": {
     "titel": "Sonderurlaub bei Dienstverhinderung",
@@ -219,11 +222,13 @@
         "url": "https://intranet.hcw.ac.at/wp-content/knowledge-base/BV_Dienstverhinderung_01082022-1.pdf"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "bildbeschreibung": "Zwei Waldtiere tragen Umzugskartons zu einem verschneiten Haus."
   },
   "20": {
     "titel": "Arbeitszeit und Überstunden in BMD",
-    "freigeben": false
+    "freigeben": false,
+    "bildbeschreibung": "Ein Igel und eine Eule schauen auf eine Arbeitszeittabelle am Bildschirm."
   },
   "21": {
     "titel": "Dienstreisen mit der Bahn",
@@ -234,7 +239,8 @@
         "url": "https://intranet.hcw.ac.at/wp-content/knowledge-base/BV-Dienstreisen-2025-01-01.pdf"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "bildbeschreibung": "Eine winterliche Bahnreise durch die verschneiten Alpen."
   },
   "22": {
     "titel": "Interne Konfliktberatung",
@@ -245,7 +251,8 @@
         "url": "https://intranet.hcw.ac.at/organisationseinheiten/personalmanagement/gesundheitsmanagement-campus-vital/interne-konfliktberaterinnen/"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "bildbeschreibung": "Drei Waldtiere besprechen sich an einem Tisch."
   },
   "23": {
     "titel": "Zeit für ein Sabbatical",
@@ -256,7 +263,8 @@
         "url": "https://intranet.hcw.ac.at/wp-content/knowledge-base/BV_Sabbatical-Stand-20130831-mU.pdf"
       }
     ],
-    "freigeben": true
+    "freigeben": true,
+    "bildbeschreibung": "Ein Eichhörnchen mit gepacktem Rucksack blickt auf einen verschneiten Waldweg."
   },
   "24": {
     "titel": "Frohe Weihnachten!",
