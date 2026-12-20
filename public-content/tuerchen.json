@@ -227,8 +227,9 @@
   },
   "20": {
     "titel": "Arbeitszeit und Überstunden in BMD",
-    "freigeben": false,
-    "bildbeschreibung": "Ein Igel und eine Eule schauen auf eine Arbeitszeittabelle am Bildschirm."
+    "freigeben": true,
+    "bildbeschreibung": "Ein Igel und eine Eule schauen auf eine Arbeitszeittabelle am Bildschirm.",
+    "text": "Ich betreue als Verwaltungsmitarbeiter beim Open House den Stand von 9-18 Uhr. Nach Abzug der Pause überschreite ich die tägliche Normalarbeitszeit von 8h um 30 Minuten. Für diese Zeit gebührt mir ein Überstundenzuschlag in Form von Zeitausgleich 1:1,5."
   },
   "21": {
     "titel": "Dienstreisen mit der Bahn",
